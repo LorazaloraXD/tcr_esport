@@ -151,6 +151,7 @@ input,select,textarea{font-family:inherit}
 </nav>
 
 <div class="shell">
+
   <div class="tab-page active" id="page-home">
     <div class="mgr-hero">
       <div class="mh-main">
@@ -172,21 +173,37 @@ input,select,textarea{font-family:inherit}
 
   <div class="tab-page" id="page-roster">
     <div class="card">
-      <div class="card-head"><div class="card-ic"><i class="fa-solid fa-user-plus"></i></div><div class="card-title">Tambah Player</div></div>
+      <div class="card-head"><div class="card-ic"><i class="fa-solid fa-user-plus"></i></div><div class="card-title" id="roster-form-title">Tambah Player</div></div>
       <div class="fgrid">
         <div class="field"><label>Nama / IGN</label><input id="f-name" placeholder="ReaperAce"></div>
         <div class="field"><label>Role</label>
-          <select id="f-role"><option>Duelist / IGL</option><option>Support</option><option>Controller</option><option>Initiator</option><option>Sentinel / Analyst</option></select>
+          <select id="f-role">
+            <option>Duelist</option>
+            <option>Rusher</option>
+            <option>Tanker</option>
+            <option>Support</option>
+            <option>Controller</option>
+            <option>Initiator</option>
+            <option>Sentinel / Analyst</option>
+          </select>
         </div>
         <div class="field"><label>Status</label>
-          <select id="f-status"><option value="active">Active</option><option value="captain">Captain</option><option value="pending">Pending</option><option value="banned">Banned</option></select>
+          <select id="f-status">
+            <option value="active">Active</option>
+            <option value="captain">Captain</option>
+            <option value="pending">Pending</option>
+            <option value="banned">Banned</option>
+          </select>
         </div>
         <div class="field"><label>Deskripsi Singkat</label><input id="f-desc" placeholder="Kapten dengan clutch factor 94%."></div>
       </div>
-      <div style="margin-top:14px">
-        <button class="btn3d" onclick="addPlayer()"><i class="fa-solid fa-floppy-disk"></i> Simpan Player</button>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button class="btn3d" onclick="savePlayer()"><i class="fa-solid fa-floppy-disk"></i> <span id="save-btn-label">Simpan Player</span></button>
+        <button class="btn3d ghost" onclick="resetPlayerForm()">Reset</button>
+        <span id="edit-hint" style="align-self:center;color:var(--mut);font-size:12px"></span>
       </div>
     </div>
+
     <div class="card">
       <div class="card-head"><div class="card-ic"><i class="fa-solid fa-users"></i></div><div class="card-title">Roster Management</div></div>
       <div style="overflow-x:auto">
@@ -323,9 +340,7 @@ input,select,textarea{font-family:inherit}
         <div style="overflow-x:auto">
           <table class="dash-table">
             <thead>
-              <tr>
-                <th>Username</th><th>Email</th><th>Password</th><th>Role</th><th>Status</th><th>Aksi</th>
-              </tr>
+              <tr><th>Username</th><th>Email</th><th>Password</th><th>Role</th><th>Status</th><th>Aksi</th></tr>
             </thead>
             <tbody id="staff-body"></tbody>
           </table>
@@ -333,6 +348,7 @@ input,select,textarea{font-family:inherit}
       </div>
     </div>
   </div>
+
 </div>
 
 <div class="toast-wrap" id="toast-wrap"></div>
@@ -370,8 +386,10 @@ else { roleBadge.innerHTML = `<i class="fa-solid fa-user-shield"></i><span>MANAG
 
 if(role !== "owner"){ document.getElementById("nav-staff").style.display = "none"; }
 
-/* ===== REALTIME RENDER ===== */
-function bindRealtimeData(){
+/* ===== ROSTER: CREATE + EDIT + DELETE ===== */
+let editingRosterId = null;
+
+function bindRoster(){
   db.collection("roster").onSnapshot(snap => {
     const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
     document.getElementById("roster-body").innerHTML = list.map(p=>`
@@ -379,12 +397,68 @@ function bindRealtimeData(){
         <td><strong>${p.name}</strong></td>
         <td>${p.role}</td>
         <td><span class="pill ${p.status}">${p.status}</span></td>
-        <td><button class="btn3d sm danger" onclick="deleteRoster('${p.id}')"><i class="fa-solid fa-trash"></i></button></td>
+        <td style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn3d sm ghost" onclick="editRoster('${p.id}')"><i class="fa-solid fa-pen"></i></button>
+          <button class="btn3d sm danger" onclick="deleteRoster('${p.id}')"><i class="fa-solid fa-trash"></i></button>
+        </td>
       </tr>
     `).join("") || '<tr><td colspan="4" style="text-align:center;color:var(--mut);padding:20px">Belum ada player.</td></tr>';
     document.getElementById("ov-roster").textContent = list.length;
   });
+}
 
+function savePlayer(){
+  const name=document.getElementById("f-name").value.trim();
+  if(!name){ toast("Nama wajib diisi","error"); return; }
+  const data = {
+    name,
+    role: document.getElementById("f-role").value,
+    status: document.getElementById("f-status").value,
+    desc: document.getElementById("f-desc").value.trim()
+  };
+  if(editingRosterId){
+    db.collection("roster").doc(editingRosterId).update(data).then(()=>{
+      toast("Player diperbarui ✓","success");
+      resetPlayerForm();
+    });
+  } else {
+    db.collection("roster").add(data).then(()=>{
+      toast("Player ditambahkan ✓","success");
+      resetPlayerForm();
+    });
+  }
+}
+
+function editRoster(id){
+  db.collection("roster").doc(id).get().then(snap=>{
+    if(!snap.exists) return;
+    const p = snap.data();
+    editingRosterId = id;
+    document.getElementById("f-name").value   = p.name || "";
+    document.getElementById("f-role").value   = p.role || "Duelist";
+    document.getElementById("f-status").value = p.status || "active";
+    document.getElementById("f-desc").value   = p.desc || "";
+    document.getElementById("roster-form-title").textContent = "Edit Player";
+    document.getElementById("save-btn-label").textContent = "Update Player";
+    document.getElementById("edit-hint").textContent = "Mode edit: " + (p.name||id);
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+function resetPlayerForm(){
+  editingRosterId = null;
+  document.getElementById("f-name").value="";
+  document.getElementById("f-desc").value="";
+  document.getElementById("roster-form-title").textContent="Tambah Player";
+  document.getElementById("save-btn-label").textContent="Simpan Player";
+  document.getElementById("edit-hint").textContent="";
+}
+function deleteRoster(id){
+  if(!confirm("Hapus player ini?")) return;
+  db.collection("roster").doc(id).delete().then(()=>toast("Player dihapus","info"));
+}
+
+/* ===== MATCH ===== */
+function bindSchedule(){
   db.collection("schedule").onSnapshot(snap => {
     const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
     document.getElementById("schedule-body").innerHTML = list.map(m=>`
@@ -396,65 +470,7 @@ function bindRealtimeData(){
     `).join("") || '<tr><td colspan="5" style="text-align:center;color:var(--mut);padding:20px">Belum ada match.</td></tr>';
     document.getElementById("ov-matches").textContent = list.length;
   });
-
-  db.collection("divisions").onSnapshot(snap => {
-    const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
-    document.getElementById("division-body").innerHTML = list.map(d=>`
-      <tr>
-        <td><strong>${d.game}</strong></td><td>${d.rank}</td>
-        <td>${d.desc||""}</td><td>${d.members||0}</td>
-        <td><button class="btn3d sm danger" onclick="deleteDivision('${d.id}')"><i class="fa-solid fa-trash"></i></button></td>
-      </tr>
-    `).join("") || '<tr><td colspan="5" style="text-align:center;color:var(--mut);padding:20px">Belum ada divisi.</td></tr>';
-  });
-
-  db.collection("recruitment").onSnapshot(snap => {
-    const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
-    document.getElementById("recruit-body").innerHTML = list.map(r=>`
-      <tr>
-        <td><strong>${r.title}</strong></td><td>${r.role}</td>
-        <td><span class="pill ${r.status}">${r.status}</span></td>
-        <td><button class="btn3d sm danger" onclick="deleteRecruit('${r.id}')"><i class="fa-solid fa-trash"></i></button></td>
-      </tr>
-    `).join("") || '<tr><td colspan="4" style="text-align:center;color:var(--mut);padding:20px">Belum ada recruitment.</td></tr>';
-  });
-
-  db.collection("news").onSnapshot(snap => {
-    const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
-    document.getElementById("news-list").innerHTML = list.map(n=>`
-      <div style="padding:16px;background:var(--ink);border:1px solid var(--ln);border-left:3px solid var(--fire);border-radius:6px">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px">
-          <div style="font:700 10px var(--head);letter-spacing:1.5px;text-transform:uppercase;color:var(--ice)">${n.cat||"Umum"}</div>
-          <button class="btn3d sm danger" onclick="deleteNews('${n.id}')"><i class="fa-solid fa-trash"></i></button>
-        </div>
-        <div style="font:700 15px var(--head);color:var(--fire2);margin-bottom:6px">${n.title}</div>
-        <p style="color:var(--dim);font-size:.9rem">${n.body||""}</p>
-      </div>
-    `).join("") || '<div style="color:var(--mut);text-align:center;padding:20px">Belum ada berita.</div>';
-    document.getElementById("ov-news").textContent = list.length;
-  });
 }
-
-/* ===== CRUD ===== */
-function addPlayer(){
-  const name=document.getElementById("f-name").value.trim();
-  if(!name){ toast("Nama wajib diisi","error"); return; }
-  db.collection("roster").add({
-    name,
-    role: document.getElementById("f-role").value,
-    status: document.getElementById("f-status").value,
-    desc: document.getElementById("f-desc").value.trim()
-  }).then(()=>{
-    toast("Player ditambahkan ✓","success");
-    document.getElementById("f-name").value="";
-    document.getElementById("f-desc").value="";
-  });
-}
-function deleteRoster(id){
-  if(!confirm("Hapus player ini?")) return;
-  db.collection("roster").doc(id).delete().then(()=>toast("Player dihapus","info"));
-}
-
 function addMatch(){
   const date=document.getElementById("s-date").value;
   const opp=document.getElementById("s-opp").value.trim();
@@ -473,6 +489,19 @@ function deleteMatch(id){
   db.collection("schedule").doc(id).delete().then(()=>toast("Match dihapus","info"));
 }
 
+/* ===== DIVISIONS ===== */
+function bindDivisions(){
+  db.collection("divisions").onSnapshot(snap => {
+    const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
+    document.getElementById("division-body").innerHTML = list.map(d=>`
+      <tr>
+        <td><strong>${d.game}</strong></td><td>${d.rank}</td>
+        <td>${d.desc||""}</td><td>${d.members||0}</td>
+        <td><button class="btn3d sm danger" onclick="deleteDivision('${d.id}')"><i class="fa-solid fa-trash"></i></button></td>
+      </tr>
+    `).join("") || '<tr><td colspan="5" style="text-align:center;color:var(--mut);padding:20px">Belum ada divisi.</td></tr>';
+  });
+}
 function addDivision(){
   const game=document.getElementById("d-game").value.trim();
   const rank=document.getElementById("d-rank").value.trim();
@@ -494,6 +523,19 @@ function deleteDivision(id){
   db.collection("divisions").doc(id).delete().then(()=>toast("Divisi dihapus","info"));
 }
 
+/* ===== RECRUITMENT ===== */
+function bindRecruitment(){
+  db.collection("recruitment").onSnapshot(snap => {
+    const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
+    document.getElementById("recruit-body").innerHTML = list.map(r=>`
+      <tr>
+        <td><strong>${r.title}</strong></td><td>${r.role}</td>
+        <td><span class="pill ${r.status}">${r.status}</span></td>
+        <td><button class="btn3d sm danger" onclick="deleteRecruit('${r.id}')"><i class="fa-solid fa-trash"></i></button></td>
+      </tr>
+    `).join("") || '<tr><td colspan="4" style="text-align:center;color:var(--mut);padding:20px">Belum ada recruitment.</td></tr>';
+  });
+}
 function addRecruit(){
   const title=document.getElementById("r-title").value.trim();
   const role_=document.getElementById("r-role").value.trim();
@@ -510,6 +552,23 @@ function deleteRecruit(id){
   db.collection("recruitment").doc(id).delete().then(()=>toast("Recruitment dihapus","info"));
 }
 
+/* ===== NEWS ===== */
+function bindNews(){
+  db.collection("news").onSnapshot(snap => {
+    const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
+    document.getElementById("news-list").innerHTML = list.map(n=>`
+      <div style="padding:16px;background:var(--ink);border:1px solid var(--ln);border-left:3px solid var(--fire);border-radius:6px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px">
+          <div style="font:700 10px var(--head);letter-spacing:1.5px;text-transform:uppercase;color:var(--ice)">${n.cat||"Umum"}</div>
+          <button class="btn3d sm danger" onclick="deleteNews('${n.id}')"><i class="fa-solid fa-trash"></i></button>
+        </div>
+        <div style="font:700 15px var(--head);color:var(--fire2);margin-bottom:6px">${n.title}</div>
+        <p style="color:var(--dim);font-size:.9rem">${n.body||""}</p>
+      </div>
+    `).join("") || '<div style="color:var(--mut);text-align:center;padding:20px">Belum ada berita.</div>';
+    document.getElementById("ov-news").textContent = list.length;
+  });
+}
 function addNews(){
   const title=document.getElementById("n-title").value.trim();
   const body=document.getElementById("n-body").value.trim();
@@ -526,7 +585,7 @@ function deleteNews(id){
   db.collection("news").doc(id).delete().then(()=>toast("Berita dihapus","info"));
 }
 
-/* ===== STAFF (Firestore) ===== */
+/* ===== STAFF ===== */
 async function renderStaff(){
   if(role !== "owner"){
     document.getElementById("staff-guard").style.display="block";
@@ -678,7 +737,11 @@ function logout(){
 }
 
 /* INIT */
-bindRealtimeData();
+bindRoster();
+bindSchedule();
+bindDivisions();
+bindRecruitment();
+bindNews();
 if(role==="owner") renderStaff();
 </script>
 </body>
