@@ -7,7 +7,10 @@
 <title>TCR ESPORT — Login</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<!-- SDK EmailJS -->
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<!-- EmailJS -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
 :root{
@@ -157,14 +160,27 @@ input:focus{outline:2px solid var(--fire);outline-offset:2px}
 
 <script>
 /* ============================================================
+   FIREBASE CONFIG
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyCLFtPjVtT3BTck64nGoWtRY8URKC1C4uA",
+  authDomain: "tcr-esport.firebaseapp.com",
+  projectId: "tcr-esport",
+  storageBucket: "tcr-esport.firebasestorage.app",
+  messagingSenderId: "142552280154",
+  appId: "1:142552280154:web:dd57951ad2c36fa66bbc63",
+  measurementId: "G-TZDD5T2X80"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+/* ============================================================
    EMAILJS CONFIG
    ============================================================ */
 const EMAILJS_SERVICE_ID  = "service_r8kbcuw";
 const EMAILJS_TEMPLATE_ID = "template_65180n8";
 const EMAILJS_PUBLIC_KEY  = "FVFksqQeU_n31qi0l";
-
-/* Inisialisasi SDK EmailJS */
-emailjs.init(EMAILJS_PUBLIC_KEY);
+if(window.emailjs) emailjs.init(EMAILJS_PUBLIC_KEY);
 
 /* ============================================================
    OWNER CREDENTIALS (tertanam di kode)
@@ -212,14 +228,8 @@ function switchTab(m, btn){
 }
 
 /* ============================================================
-   STORE
+   UTIL
    ============================================================ */
-function getUsers(){
-  try { return JSON.parse(localStorage.getItem("tcr_users_v2") || "{}"); }
-  catch(e){ return {}; }
-}
-function saveUsers(u){ localStorage.setItem("tcr_users_v2", JSON.stringify(u)); }
-
 function isValidEmail(email){
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
@@ -259,9 +269,9 @@ function startOtpTimer(){
    ============================================================ */
 function sendOtpEmail(email, otp, username){
   return emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-    to_email: email,        // harus cocok dengan {{to_email}} di template
-    otp_code: otp,          // {{otp_code}}
-    username: username,     // {{username}}
+    to_email: email,
+    otp_code: otp,
+    username: username,
     reply_to: email
   });
 }
@@ -293,19 +303,25 @@ async function submitForm(e){
         err.style.color = "#ff3d55"; err.innerText = "❌ Kode verifikasi salah."; return;
       }
 
-      const users = getUsers();
-      if(users[pendingRegistration.username]){
-        err.style.color = "#ff3d55"; err.innerText = "Username sudah terdaftar."; return;
+      try {
+        const docRef = db.collection("users").doc(pendingRegistration.username);
+        const docSnap = await docRef.get();
+        if(docSnap.exists){
+          err.style.color = "#ff3d55"; err.innerText = "Username sudah terdaftar."; return;
+        }
+        await docRef.set({
+          password: pendingRegistration.password,
+          email: pendingRegistration.email,
+          role: "player",
+          banned: false,
+          emailVerified: true,
+          createdAt: Date.now()
+        });
+      } catch(ex){
+        err.style.color = "#ff3d55";
+        err.innerText = "Gagal menyimpan akun: " + (ex.message || "error");
+        return;
       }
-      users[pendingRegistration.username] = {
-        password: pendingRegistration.password,
-        email: pendingRegistration.email,
-        role: "player",
-        banned: false,
-        emailVerified: true,
-        createdAt: Date.now()
-      };
-      saveUsers(users);
 
       clearInterval(otpInterval);
       err.style.color = "#43f0a0";
@@ -330,12 +346,19 @@ async function submitForm(e){
     if(password.length < 4){ err.style.color = "#ff3d55"; err.innerText = "❌ Password minimal 4 karakter."; return; }
     if(password !== confirm){ err.style.color = "#ff3d55"; err.innerText = "❌ Password tidak cocok."; return; }
 
-    const users = getUsers();
-    if(users[username]){ err.style.color = "#ff3d55"; err.innerText = "Username sudah terdaftar."; return; }
+    try {
+      const docSnap = await db.collection("users").doc(username).get();
+      if(docSnap.exists){
+        err.style.color = "#ff3d55"; err.innerText = "Username sudah terdaftar."; return;
+      }
+    } catch(ex){
+      err.style.color = "#ff3d55";
+      err.innerText = "Gagal cek username: " + (ex.message || "error");
+      return;
+    }
 
     const otp = generateOTP();
 
-    /* Loading state */
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim kode...';
     err.style.color = "#c2a89e";
@@ -384,6 +407,7 @@ async function submitForm(e){
 
   /* ========== LOGIN FLOW ========== */
 
+  /* Owner via kredensial di kode */
   if(username === OWNER_CREDENTIALS.username && password === OWNER_CREDENTIALS.password){
     localStorage.setItem("tcr_session", username);
     localStorage.setItem("tcr_role", "owner");
@@ -393,23 +417,32 @@ async function submitForm(e){
     return;
   }
 
-  const users = getUsers();
-  const u = users[username];
-  if(!u){ err.style.color = "#ff3d55"; err.innerText = "Username tidak ditemukan."; return; }
-  if(u.banned){ err.style.color = "#ff3d55"; err.innerText = "Akun ini dibanned."; return; }
-  if(!u.emailVerified){ err.style.color = "#ff3d55"; err.innerText = "Email belum diverifikasi."; return; }
-  if(u.password !== null && u.password !== password){ err.style.color = "#ff3d55"; err.innerText = "Password salah."; return; }
+  /* User dari Firestore */
+  try {
+    const docSnap = await db.collection("users").doc(username).get();
+    if(!docSnap.exists){
+      err.style.color = "#ff3d55"; err.innerText = "Username tidak ditemukan."; return;
+    }
+    const u = docSnap.data();
+    if(u.banned){ err.style.color = "#ff3d55"; err.innerText = "Akun ini dibanned."; return; }
+    if(!u.emailVerified){ err.style.color = "#ff3d55"; err.innerText = "Email belum diverifikasi."; return; }
+    if(u.password !== null && u.password !== password){ err.style.color = "#ff3d55"; err.innerText = "Password salah."; return; }
 
-  localStorage.setItem("tcr_session", username);
-  localStorage.setItem("tcr_role", u.role || "player");
+    localStorage.setItem("tcr_session", username);
+    localStorage.setItem("tcr_role", u.role || "player");
 
-  err.style.color = "#43f0a0";
-  err.innerText = `Login berhasil sebagai ${(u.role||"player").toUpperCase()}!`;
+    err.style.color = "#43f0a0";
+    err.innerText = `Login berhasil sebagai ${(u.role||"player").toUpperCase()}!`;
 
-  setTimeout(()=>{
-    if(u.role === "manager" || u.role === "owner") location.href = "manager.html";
-    else location.href = "dashboard.html";
-  }, 600);
+    setTimeout(()=>{
+      if(u.role === "manager" || u.role === "owner") location.href = "manager.html";
+      else location.href = "dashboard.html";
+    }, 600);
+
+  } catch(ex){
+    err.style.color = "#ff3d55";
+    err.innerText = "Gagal membaca data: " + (ex.message || "error");
+  }
 }
 
 /* ============================================================
@@ -428,7 +461,7 @@ async function resendOTP(){
   try {
     await sendOtpEmail(pendingRegistration.email, otp, pendingRegistration.username);
     pendingRegistration.otp = otp;
-    pendingRegistration.expiresAt = Date.now() + 5*60*1000;
+    pendingRegistration.expiresAt = Date.now() + 1*60*1000;
 
     document.getElementById("otp").value = "";
     err.style.color = "#43f0a0";
