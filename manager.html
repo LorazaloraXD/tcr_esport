@@ -7,6 +7,10 @@
 <title>TCR ESPORT — Control Manager</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<!-- EmailJS -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
 :root{
@@ -350,7 +354,7 @@ input,select,textarea{font-family:inherit}
           <span id="st-status" style="color:var(--mut);font-size:12px"></span>
         </div>
         <p style="color:var(--mut);font-size:12px;margin-top:10px">
-          <i class="fa-solid fa-circle-info"></i> Akun Manager/Owner hanya bisa dibuat di sini oleh Owner. Kode OTP dikirim ke email staff.
+          <i class="fa-solid fa-circle-info"></i> Akun Manager/Player hanya bisa dibuat di sini oleh Owner. Kode OTP dikirim ke email staff.
         </p>
       </div>
 
@@ -372,6 +376,21 @@ input,select,textarea{font-family:inherit}
 
 <script>
 /* ============================================================
+   FIREBASE CONFIG
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyCLFtPjVtT3BTck64nGoWtRY8URKC1C4uA",
+  authDomain: "tcr-esport.firebaseapp.com",
+  projectId: "tcr-esport",
+  storageBucket: "tcr-esport.firebasestorage.app",
+  messagingSenderId: "142552280154",
+  appId: "1:142552280154:web:dd57951ad2c36fa66bbc63",
+  measurementId: "G-TZDD5T2X80"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+/* ============================================================
    EMAILJS CONFIG
    ============================================================ */
 const EMAILJS_SERVICE_ID  = "service_r8kbcuw";
@@ -389,21 +408,6 @@ if(!session || role === "guest"){
 } else if(role !== "manager" && role !== "owner"){
   location.href = "dashboard.html";
 }
-
-/* AUTO-CLEANUP: Hapus entri role "owner" dari tcr_users_v2 */
-(function cleanOwnerFromUsers(){
-  try {
-    const users = JSON.parse(localStorage.getItem("tcr_users_v2") || "{}");
-    let changed = false;
-    for (const name in users) {
-      if (users[name].role === "owner") {
-        delete users[name];
-        changed = true;
-      }
-    }
-    if (changed) localStorage.setItem("tcr_users_v2", JSON.stringify(users));
-  } catch(e){}
-})();
 
 /* Topbar info */
 document.getElementById("tb-avatar").textContent = (session||"M").charAt(0).toUpperCase();
@@ -423,13 +427,12 @@ if(role !== "owner"){
 }
 
 /* ============================================================
-   DB
+   DB (localStorage untuk roster/schedule/divisions/recruit/news)
    ============================================================ */
 const DB = {
   keys:{
     roster:"tcr_roster", schedule:"tcr_schedule", divisions:"tcr_divisions",
-    recruitment:"tcr_recruitment", news:"tcr_news", activity:"tcr_activity",
-    users:"tcr_users_v2"
+    recruitment:"tcr_recruitment", news:"tcr_news", activity:"tcr_activity"
   },
   defaults:{
     roster:[
@@ -472,7 +475,7 @@ const DB = {
 };
 
 /* ============================================================
-   RENDER
+   RENDER ROSTER/SCHEDULE/DIVISIONS/RECRUIT/NEWS/ACTIVITY
    ============================================================ */
 let editingPlayerId = null;
 
@@ -561,7 +564,10 @@ function renderActivity(){
   }).join("");
 }
 
-function renderStaff(){
+/* ============================================================
+   RENDER STAFF (DARI FIRESTORE)
+   ============================================================ */
+async function renderStaff(){
   if(role !== "owner"){
     document.getElementById("staff-guard").style.display = "block";
     document.getElementById("staff-content").style.display = "none";
@@ -570,34 +576,46 @@ function renderStaff(){
   document.getElementById("staff-guard").style.display = "none";
   document.getElementById("staff-content").style.display = "block";
 
-  const users = DB.load(DB.keys.users, {});
-  /* FILTER: sembunyikan akun ber-role owner dari tabel Staff */
-  const entries = Object.entries(users).filter(([name, u]) => u.role !== "owner");
   const body = document.getElementById("staff-body");
-  document.getElementById("ov-staff").textContent = entries.length;
-  document.getElementById("ov-users-count").textContent = entries.length;
+  body.innerHTML = '<tr><td colspan="4" style="color:var(--mut);text-align:center;padding:20px">Memuat akun...</td></tr>';
 
-  if(!entries.length){
-    body.innerHTML = '<tr><td colspan="4" style="color:var(--mut);text-align:center;padding:20px">Belum ada akun.</td></tr>';
-    return;
+  try {
+    const snap = await db.collection("users").get();
+    const entries = [];
+    snap.forEach(doc => {
+      const u = doc.data();
+      if(u.role !== "owner"){
+        entries.push([doc.id, u]);
+      }
+    });
+
+    document.getElementById("ov-staff").textContent = entries.length;
+    document.getElementById("ov-users-count").textContent = entries.length;
+
+    if(!entries.length){
+      body.innerHTML = '<tr><td colspan="4" style="color:var(--mut);text-align:center;padding:20px">Belum ada akun.</td></tr>';
+      return;
+    }
+    body.innerHTML = entries.map(([name, u]) => `
+      <tr>
+        <td><strong>${name}</strong></td>
+        <td><span class="pill ${u.role === 'manager' ? 'active' : 'upcoming'}">${u.role||"player"}</span></td>
+        <td>${u.banned ? '<span class="pill banned">Banned</span>' : '<span class="pill active">Active</span>'}</td>
+        <td style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn3d sm ${u.banned ? 'ok' : 'danger'}" onclick="toggleBan('${name}')">
+            <i class="fa-solid ${u.banned ? 'fa-unlock' : 'fa-ban'}"></i> ${u.banned ? 'Unban' : 'Ban'}
+          </button>
+          <button class="btn3d sm ghost" onclick="deleteStaff('${name}')"><i class="fa-solid fa-trash"></i></button>
+        </td>
+      </tr>
+    `).join("");
+  } catch(ex){
+    body.innerHTML = `<tr><td colspan="4" style="color:var(--err);text-align:center;padding:20px">Gagal memuat: ${ex.message}</td></tr>`;
   }
-  body.innerHTML = entries.map(([name, u]) => `
-    <tr>
-      <td><strong>${name}</strong></td>
-      <td><span class="pill ${u.role === 'manager' ? 'active' : 'upcoming'}">${u.role||"player"}</span></td>
-      <td>${u.banned ? '<span class="pill banned">Banned</span>' : '<span class="pill active">Active</span>'}</td>
-      <td style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn3d sm ${u.banned ? 'ok' : 'danger'}" onclick="toggleBan('${name}')">
-          <i class="fa-solid ${u.banned ? 'fa-unlock' : 'fa-ban'}"></i> ${u.banned ? 'Unban' : 'Ban'}
-        </button>
-        <button class="btn3d sm ghost" onclick="deleteStaff('${name}')"><i class="fa-solid fa-trash"></i></button>
-      </td>
-    </tr>
-  `).join("");
 }
 
 /* ============================================================
-   CRUD ROSTER
+   CRUD ROSTER, SCHEDULE, DIVISIONS, RECRUITMENT, NEWS
    ============================================================ */
 function addOrUpdatePlayer(){
   const name = document.getElementById("f-name").value.trim();
@@ -652,9 +670,6 @@ function deletePlayer(id){
   renderRoster();
 }
 
-/* ============================================================
-   CRUD SCHEDULE
-   ============================================================ */
 function addMatch(){
   const date = document.getElementById("s-date").value;
   const opp = document.getElementById("s-opp").value.trim();
@@ -680,9 +695,6 @@ function deleteMatch(id){
   renderSchedule();
 }
 
-/* ============================================================
-   CRUD DIVISIONS
-   ============================================================ */
 function addDivision(){
   const game = document.getElementById("d-game").value.trim();
   const rank = document.getElementById("d-rank").value.trim();
@@ -708,9 +720,6 @@ function deleteDivision(id){
   renderDivisions();
 }
 
-/* ============================================================
-   CRUD RECRUITMENT
-   ============================================================ */
 function addRecruit(){
   const title = document.getElementById("r-title").value.trim();
   const role_ = document.getElementById("r-role").value.trim();
@@ -733,9 +742,6 @@ function deleteRecruit(id){
   renderRecruit();
 }
 
-/* ============================================================
-   CRUD NEWS
-   ============================================================ */
 function addNews(){
   const cat = document.getElementById("n-cat").value;
   const title = document.getElementById("n-title").value.trim();
@@ -760,7 +766,7 @@ function deleteNews(id){
 }
 
 /* ============================================================
-   STAFF MANAGEMENT — Dengan Verifikasi Email OTP
+   STAFF MANAGEMENT — FIRESTORE + OTP
    ============================================================ */
 let pendingStaff = null;
 
@@ -778,38 +784,42 @@ function sendStaffOTP(){
 
   if(!username || !password){ toast("Username & password wajib diisi", "error"); return; }
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ toast("Email tidak valid", "error"); return; }
+  if(username.toLowerCase() === "dracely"){ toast("Username 'dracely' sudah dipakai Owner", "error"); return; }
 
-  const users = DB.load(DB.keys.users, {});
-  if(users[username]){ toast("Username sudah ada", "error"); return; }
-  if(username.toLowerCase() === "owner"){ toast("Username 'owner' sudah dipakai Owner", "error"); return; }
+  /* Cek duplikat di Firestore */
+  db.collection("users").doc(username).get().then(docSnap => {
+    if(docSnap.exists){ toast("Username sudah ada di database", "error"); return; }
 
-  const otp = generateOTP();
-  pendingStaff = { username, password, role: stRole, email, otp, expiresAt: Date.now() + 5*60*1000 };
+    const otp = generateOTP();
+    pendingStaff = { username, password, role: stRole, email, otp, expiresAt: Date.now() + 5*60*1000 };
 
-  const sendBtn = document.getElementById("st-send-btn");
-  sendBtn.disabled = true;
-  status.textContent = "Mengirim kode ke " + email + "...";
-  status.style.color = "var(--mut)";
+    const sendBtn = document.getElementById("st-send-btn");
+    sendBtn.disabled = true;
+    status.textContent = "Mengirim kode ke " + email + "...";
+    status.style.color = "var(--mut)";
 
-  emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-    to_email: email,
-    otp_code: otp,
-    username: username,
-    reply_to: email
-  }).then(()=>{
-    status.style.color = "#43f0a0";
-    status.textContent = "✓ Kode terkirim ke " + email;
-    document.getElementById("st-otp-field").style.display = "flex";
-    document.getElementById("st-otp").value = "";
-    document.getElementById("st-create-btn").style.display = "inline-flex";
-    document.getElementById("st-send-btn").style.display = "none";
-    toast("Kode verifikasi terkirim ke email", "success");
-    document.getElementById("st-otp").focus();
-  }).catch(err=>{
-    sendBtn.disabled = false;
-    status.style.color = "#ff3d55";
-    status.textContent = "Gagal kirim: " + (err.text || err.message || "error");
-    toast("Gagal mengirim kode", "error");
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      to_email: email,
+      otp_code: otp,
+      username: username,
+      reply_to: email
+    }).then(()=>{
+      status.style.color = "#43f0a0";
+      status.textContent = "✓ Kode terkirim ke " + email;
+      document.getElementById("st-otp-field").style.display = "flex";
+      document.getElementById("st-otp").value = "";
+      document.getElementById("st-create-btn").style.display = "inline-flex";
+      document.getElementById("st-send-btn").style.display = "none";
+      toast("Kode verifikasi terkirim ke email", "success");
+      document.getElementById("st-otp").focus();
+    }).catch(err=>{
+      sendBtn.disabled = false;
+      status.style.color = "#ff3d55";
+      status.textContent = "Gagal kirim: " + (err.text || err.message || "error");
+      toast("Gagal mengirim kode", "error");
+    });
+  }).catch(ex=>{
+    toast("Gagal cek username: " + ex.message, "error");
   });
 }
 
@@ -837,60 +847,64 @@ function createStaff(){
     return;
   }
 
-  const users = DB.load(DB.keys.users, {});
-  if(users[pendingStaff.username]){ toast("Username sudah ada", "error"); return; }
-
-  users[pendingStaff.username] = {
+  /* Simpan ke Firestore */
+  db.collection("users").doc(pendingStaff.username).set({
     password: pendingStaff.password,
     role: pendingStaff.role,
     email: pendingStaff.email,
     banned: false,
     emailVerified: true,
     createdAt: Date.now()
-  };
-  DB.save(DB.keys.users, users);
-  DB.log(`Owner buat akun ${pendingStaff.role}: ${pendingStaff.username}`);
-  toast(`Akun ${pendingStaff.role.toUpperCase()} dibuat & terverifikasi ✓`, "success");
+  }).then(()=>{
+    DB.log(`Owner buat akun ${pendingStaff.role}: ${pendingStaff.username}`);
+    toast(`Akun ${pendingStaff.role.toUpperCase()} dibuat & terverifikasi ✓`, "success");
 
-  /* Reset form */
-  pendingStaff = null;
-  document.getElementById("st-username").value="";
-  document.getElementById("st-password").value="";
-  document.getElementById("st-email").value="";
-  document.getElementById("st-otp").value="";
-  document.getElementById("st-otp-field").style.display = "none";
-  document.getElementById("st-send-btn").style.display = "inline-flex";
-  document.getElementById("st-send-btn").disabled = false;
-  document.getElementById("st-create-btn").style.display = "none";
-  status.textContent = "";
-  status.style.color = "";
+    pendingStaff = null;
+    document.getElementById("st-username").value="";
+    document.getElementById("st-password").value="";
+    document.getElementById("st-email").value="";
+    document.getElementById("st-otp").value="";
+    document.getElementById("st-otp-field").style.display = "none";
+    document.getElementById("st-send-btn").style.display = "inline-flex";
+    document.getElementById("st-send-btn").disabled = false;
+    document.getElementById("st-create-btn").style.display = "none";
+    status.textContent = "";
+    status.style.color = "";
 
-  renderStaff();
+    renderStaff();
+  }).catch(ex=>{
+    status.style.color = "#ff3d55";
+    status.textContent = "Gagal simpan: " + ex.message;
+    toast("Gagal menyimpan akun", "error");
+  });
 }
 
 function toggleBan(username){
   if(role !== "owner"){ toast("Hanya Owner", "error"); return; }
-  const users = DB.load(DB.keys.users, {});
-  const u = users[username];
-  if(!u) return;
-  if(u.role === "owner"){ toast("Owner tidak bisa dibanned", "error"); return; }
-  u.banned = !u.banned;
-  DB.save(DB.keys.users, users);
-  DB.log(`${u.banned ? "Ban" : "Unban"} akun: ${username}`);
-  toast(`${username} ${u.banned ? "dibanned" : "di-unban"}`, u.banned ? "info" : "success");
-  renderStaff();
+  const ref = db.collection("users").doc(username);
+  ref.get().then(docSnap => {
+    if(!docSnap.exists) return;
+    const u = docSnap.data();
+    if(u.role === "owner"){ toast("Owner tidak bisa dibanned", "error"); return; }
+    const newState = !u.banned;
+    ref.update({ banned: newState }).then(()=>{
+      DB.log(`${newState ? "Ban" : "Unban"} akun: ${username}`);
+      toast(`${username} ${newState ? "dibanned" : "di-unban"}`, newState ? "info" : "success");
+      renderStaff();
+    });
+  });
 }
 function deleteStaff(username){
   if(role !== "owner"){ toast("Hanya Owner", "error"); return; }
-  const users = DB.load(DB.keys.users, {});
-  if(!users[username]) return;
-  if(users[username].role === "owner"){ toast("Owner tidak bisa dihapus", "error"); return; }
+  if(username.toLowerCase() === "dracely"){ toast("Owner tidak bisa dihapus", "error"); return; }
   if(!confirm(`Hapus akun ${username}?`)) return;
-  delete users[username];
-  DB.save(DB.keys.users, users);
-  DB.log(`Hapus akun: ${username}`);
-  toast("Akun dihapus", "info");
-  renderStaff();
+  db.collection("users").doc(username).delete().then(()=>{
+    DB.log(`Hapus akun: ${username}`);
+    toast("Akun dihapus", "info");
+    renderStaff();
+  }).catch(ex=>{
+    toast("Gagal hapus: " + ex.message, "error");
+  });
 }
 
 /* ============================================================
