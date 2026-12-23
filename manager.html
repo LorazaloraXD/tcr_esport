@@ -16,6 +16,7 @@
   --ln:rgba(230,25,46,.10);--ln2:rgba(230,25,46,.24);
   --tx:#fff5ee;--dim:#c2a89e;--mut:#8a6f68;
   --fire:#f5b915;--fire2:#ffd84d;--ice:#ff4055;--ok:#43f0a0;--warn:#ffb300;--err:#ff3d55;
+  --pink:#ff7eb6;
   --head:'Chakra Petch',Inter,system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -81,6 +82,8 @@ input,select,textarea{font-family:inherit}
 .pill.banned{background:rgba(255,61,85,.15);color:var(--err);border:1px solid var(--err)}
 .pill.open{background:rgba(67,240,160,.15);color:var(--ok);border:1px solid rgba(67,240,160,.4)}
 .pill.closed{background:rgba(138,111,104,.15);color:var(--mut);border:1px solid var(--mut)}
+.pill.male{background:rgba(67,240,160,.15);color:var(--ok);border:1px solid rgba(67,240,160,.4)}
+.pill.female{background:rgba(255,126,182,.18);color:var(--pink);border:1px solid var(--pink)}
 
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .field{display:flex;flex-direction:column;gap:6px}
@@ -195,6 +198,12 @@ input,select,textarea{font-family:inherit}
             <option value="banned">Banned</option>
           </select>
         </div>
+        <div class="field"><label>Tim / Gender</label>
+          <select id="f-gender">
+            <option value="male">♂ Male / Laki-laki</option>
+            <option value="female">♀ Female / Ladies</option>
+          </select>
+        </div>
         <div class="field"><label>Deskripsi Singkat</label><input id="f-desc" placeholder="Kapten dengan clutch factor 94%."></div>
       </div>
       <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
@@ -208,7 +217,7 @@ input,select,textarea{font-family:inherit}
       <div class="card-head"><div class="card-ic"><i class="fa-solid fa-users"></i></div><div class="card-title">Roster Management</div></div>
       <div style="overflow-x:auto">
         <table class="dash-table">
-          <thead><tr><th>Player</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead>
+          <thead><tr><th>Player</th><th>Role</th><th>Gender</th><th>Status</th><th>Aksi</th></tr></thead>
           <tbody id="roster-body"></tbody>
         </table>
       </div>
@@ -386,23 +395,27 @@ else { roleBadge.innerHTML = `<i class="fa-solid fa-user-shield"></i><span>MANAG
 
 if(role !== "owner"){ document.getElementById("nav-staff").style.display = "none"; }
 
-/* ===== ROSTER: CREATE + EDIT + DELETE ===== */
+/* ===== ROSTER: CREATE + EDIT + DELETE + GENDER ===== */
 let editingRosterId = null;
 
 function bindRoster(){
   db.collection("roster").onSnapshot(snap => {
     const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
-    document.getElementById("roster-body").innerHTML = list.map(p=>`
+    document.getElementById("roster-body").innerHTML = list.map(p=>{
+      const gender = p.gender === "female" ? "female" : "male";
+      return `
       <tr>
         <td><strong>${p.name}</strong></td>
         <td>${p.role}</td>
+        <td><span class="pill ${gender}">${gender==="female"?"♀ Female":"♂ Male"}</span></td>
         <td><span class="pill ${p.status}">${p.status}</span></td>
         <td style="display:flex;gap:6px;flex-wrap:wrap">
           <button class="btn3d sm ghost" onclick="editRoster('${p.id}')"><i class="fa-solid fa-pen"></i></button>
           <button class="btn3d sm danger" onclick="deleteRoster('${p.id}')"><i class="fa-solid fa-trash"></i></button>
         </td>
       </tr>
-    `).join("") || '<tr><td colspan="4" style="text-align:center;color:var(--mut);padding:20px">Belum ada player.</td></tr>';
+      `;
+    }).join("") || '<tr><td colspan="5" style="text-align:center;color:var(--mut);padding:20px">Belum ada player.</td></tr>';
     document.getElementById("ov-roster").textContent = list.length;
   });
 }
@@ -414,6 +427,7 @@ function savePlayer(){
     name,
     role: document.getElementById("f-role").value,
     status: document.getElementById("f-status").value,
+    gender: document.getElementById("f-gender").value,
     desc: document.getElementById("f-desc").value.trim()
   };
   if(editingRosterId){
@@ -437,6 +451,7 @@ function editRoster(id){
     document.getElementById("f-name").value   = p.name || "";
     document.getElementById("f-role").value   = p.role || "Duelist";
     document.getElementById("f-status").value = p.status || "active";
+    document.getElementById("f-gender").value = p.gender || "male";
     document.getElementById("f-desc").value   = p.desc || "";
     document.getElementById("roster-form-title").textContent = "Edit Player";
     document.getElementById("save-btn-label").textContent = "Update Player";
@@ -448,6 +463,7 @@ function resetPlayerForm(){
   editingRosterId = null;
   document.getElementById("f-name").value="";
   document.getElementById("f-desc").value="";
+  document.getElementById("f-gender").value="male";
   document.getElementById("roster-form-title").textContent="Tambah Player";
   document.getElementById("save-btn-label").textContent="Simpan Player";
   document.getElementById("edit-hint").textContent="";
