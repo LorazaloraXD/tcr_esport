@@ -362,7 +362,16 @@ input,select,textarea{font-family:inherit}
         <div class="card-head"><div class="card-ic"><i class="fa-solid fa-users-gear"></i></div><div class="card-title">Daftar Akun Staff</div></div>
         <div style="overflow-x:auto">
           <table class="dash-table">
-            <thead><tr><th>Username</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Password</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
             <tbody id="staff-body"></tbody>
           </table>
         </div>
@@ -565,7 +574,7 @@ function renderActivity(){
 }
 
 /* ============================================================
-   RENDER STAFF (DARI FIRESTORE)
+   RENDER STAFF (DARI FIRESTORE) — 6 KOLOM: Username, Email, Password, Role, Status, Aksi
    ============================================================ */
 async function renderStaff(){
   if(role !== "owner"){
@@ -577,7 +586,7 @@ async function renderStaff(){
   document.getElementById("staff-content").style.display = "block";
 
   const body = document.getElementById("staff-body");
-  body.innerHTML = '<tr><td colspan="4" style="color:var(--mut);text-align:center;padding:20px">Memuat akun...</td></tr>';
+  body.innerHTML = '<tr><td colspan="6" style="color:var(--mut);text-align:center;padding:20px">Memuat akun...</td></tr>';
 
   try {
     const snap = await db.collection("users").get();
@@ -593,12 +602,14 @@ async function renderStaff(){
     document.getElementById("ov-users-count").textContent = entries.length;
 
     if(!entries.length){
-      body.innerHTML = '<tr><td colspan="4" style="color:var(--mut);text-align:center;padding:20px">Belum ada akun.</td></tr>';
+      body.innerHTML = '<tr><td colspan="6" style="color:var(--mut);text-align:center;padding:20px">Belum ada akun.</td></tr>';
       return;
     }
     body.innerHTML = entries.map(([name, u]) => `
       <tr>
         <td><strong>${name}</strong></td>
+        <td>${u.email || "—"}</td>
+        <td><code style="font-family:monospace;font-size:12px;background:var(--ink);padding:2px 6px;border-radius:4px;color:var(--fire2)">${u.password || "—"}</code></td>
         <td><span class="pill ${u.role === 'manager' ? 'active' : 'upcoming'}">${u.role||"player"}</span></td>
         <td>${u.banned ? '<span class="pill banned">Banned</span>' : '<span class="pill active">Active</span>'}</td>
         <td style="display:flex;gap:6px;flex-wrap:wrap">
@@ -610,7 +621,7 @@ async function renderStaff(){
       </tr>
     `).join("");
   } catch(ex){
-    body.innerHTML = `<tr><td colspan="4" style="color:var(--err);text-align:center;padding:20px">Gagal memuat: ${ex.message}</td></tr>`;
+    body.innerHTML = `<tr><td colspan="6" style="color:var(--err);text-align:center;padding:20px">Gagal memuat: ${ex.message}</td></tr>`;
   }
 }
 
