@@ -147,9 +147,12 @@ section.sec{padding:clamp(56px,9vw,100px) 0}
 .rec-apply{padding:8px 14px;border-radius:6px;background:var(--fire);color:#1a0602;font:700 11.5px var(--head);text-transform:uppercase;letter-spacing:.08em;cursor:pointer}
 .rec-apply:disabled{opacity:.4;cursor:not-allowed}
 
+/* MATCH — sekarang dengan JAM */
 .match-list{display:flex;flex-direction:column;gap:12px;margin-top:30px}
-.match-row{display:grid;grid-template-columns:120px 1fr auto;gap:16px;align-items:center;padding:16px 20px;background:var(--s1);border:1px solid var(--ln2);border-left:3px solid var(--ice);border-radius:6px}
-.match-date{font:700 12px var(--head);color:var(--fire);letter-spacing:.08em;text-transform:uppercase}
+.match-row{display:grid;grid-template-columns:140px 1fr auto;gap:16px;align-items:center;padding:16px 20px;background:var(--s1);border:1px solid var(--ln2);border-left:3px solid var(--ice);border-radius:6px}
+.match-date{font:700 12px var(--head);color:var(--fire);letter-spacing:.08em;text-transform:uppercase;display:flex;flex-direction:column;gap:4px}
+.match-time{font:700 15px/1 var(--head);color:var(--fire2);letter-spacing:.04em;display:inline-flex;align-items:center;gap:6px}
+.match-time i{font-size:12px;opacity:.85}
 .match-vs{font-weight:700}
 .match-vs span{color:var(--ice);margin:0 6px}
 .match-badge{padding:5px 12px;border-radius:6px;font:700 10.5px var(--head);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
@@ -240,7 +243,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="sec" id="roster"><div class="wrap">
   <div class="kicker">Player</div>
   <h2>Meet the Reapers</h2>
-  <p class="sub">Official Roster TCR ESPORT. Pilih tim <b style="color:var(--ice)">Ladies</b> atau <b style="color:var(--fire2)">Laki-laki</b> di bawah.</p>
+  <p class="sub">Roster publik TCR ESPORT. Pilih tim <b style="color:var(--ice)">Ladies</b> atau <b style="color:var(--fire2)">Laki-laki</b> di bawah.</p>
 
   <!-- FILTER TIM: SEMUA / LADIES / LAKI-LAKI -->
   <div class="team-filter" id="team-filter">
@@ -275,7 +278,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="sec" id="match" style="padding-top:0"><div class="wrap">
   <div class="kicker">Match</div>
   <h2>Pertandingan &amp; Hasil</h2>
-  <p class="sub">Jadwal mendatang dan hasil pertandingan terbaru TCR ESPORT.</p>
+  <p class="sub">Jadwal mendatang dan hasil pertandingan terbaru TCR ESPORT, lengkap dengan jam main.</p>
   <div class="match-list" id="public-matches"></div>
 </div></section>
 
@@ -353,7 +356,6 @@ function bindRealtime(){
     const list = []; snap.forEach(d => list.push({ id:d.id, ...d.data() }));
     rosterCache = list;
 
-    // Hitung jumlah per tim
     const total  = list.length;
     const ladies = list.filter(p => (p.gender||"male").toLowerCase() === "female").length;
     const males  = total - ladies;
@@ -397,12 +399,15 @@ function bindRealtime(){
     `).join("") || '<div style="color:var(--mut);padding:20px">Belum ada recruitment.</div>';
   });
 
-  /* SCHEDULE / MATCH */
+  /* SCHEDULE / MATCH — DENGAN JAM MAIN */
   db.collection("schedule").onSnapshot(snap => {
     const list = []; snap.forEach(d => list.push({ id:d.id, ...d.data() }));
     document.getElementById("public-matches").innerHTML = list.map(m => `
       <div class="match-row">
-        <div class="match-date">${m.date}</div>
+        <div class="match-date">
+          <span>${m.date || "—"}</span>
+          <span class="match-time"><i class="fa-regular fa-clock"></i>${m.time || "—"}</span>
+        </div>
         <div class="match-vs">TCR ESPORT <span>VS</span> ${m.opp}</div>
         <div class="match-badge ${m.status}">${m.status==="upcoming"?"Upcoming":m.status==="win"?"Win":"Lose"}</div>
       </div>
