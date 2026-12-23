@@ -15,7 +15,7 @@
   --bg:#0a0303;--ink:#070202;--s1:#140606;--s2:#1c0909;--s3:#2a1010;
   --ln:rgba(230,25,46,.10);--ln2:rgba(230,25,46,.24);
   --tx:#fff5ee;--dim:#c2a89e;--mut:#8a6f68;
-  --fire:#f5b915;--fire2:#ffd84d;--ice:#ff4055;--ok:#43f0a0;--warn:#ffb300;--err:#ff3d55;
+  --fire:#f5b915;--fire2:#ffd84d;--ice:#ff40555;--ok:#43f0a0;--warn:#ffb300;--err:#ff3d55;
   --pink:#ff7eb6;
   --head:'Chakra Petch',Inter,system-ui,sans-serif;
 }
@@ -229,6 +229,7 @@ input,select,textarea{font-family:inherit}
       <div class="card-head"><div class="card-ic"><i class="fa-solid fa-calendar-plus"></i></div><div class="card-title">Tambah Match</div></div>
       <div class="fgrid">
         <div class="field"><label>Tanggal</label><input id="s-date" type="date"></div>
+        <div class="field"><label>Jam Main</label><input id="s-time" type="time" step="60"></div>
         <div class="field"><label>Lawan</label><input id="s-opp" placeholder="Iron Vanguard"></div>
         <div class="field"><label>Turnamen</label><input id="s-tour" placeholder="CoreRunner Semi-Pro League"></div>
         <div class="field"><label>Status</label>
@@ -243,7 +244,7 @@ input,select,textarea{font-family:inherit}
       <div class="card-head"><div class="card-ic"><i class="fa-solid fa-calendar"></i></div><div class="card-title">Match Schedule</div></div>
       <div style="overflow-x:auto">
         <table class="dash-table">
-          <thead><tr><th>Tanggal</th><th>Lawan</th><th>Turnamen</th><th>Status</th><th>Aksi</th></tr></thead>
+          <thead><tr><th>Tanggal</th><th>Jam</th><th>Lawan</th><th>Turnamen</th><th>Status</th><th>Aksi</th></tr></thead>
           <tbody id="schedule-body"></tbody>
         </table>
       </div>
@@ -473,29 +474,34 @@ function deleteRoster(id){
   db.collection("roster").doc(id).delete().then(()=>toast("Player dihapus","info"));
 }
 
-/* ===== MATCH ===== */
+/* ===== MATCH (dengan JAM MAIN) ===== */
 function bindSchedule(){
   db.collection("schedule").onSnapshot(snap => {
     const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
     document.getElementById("schedule-body").innerHTML = list.map(m=>`
       <tr>
-        <td>${m.date}</td><td>${m.opp}</td><td>${m.tour}</td>
+        <td>${m.date}</td>
+        <td><strong style="color:var(--fire2)">${m.time || "—"}</strong></td>
+        <td>${m.opp}</td>
+        <td>${m.tour}</td>
         <td><span class="pill ${m.status}">${m.status}</span></td>
         <td><button class="btn3d sm danger" onclick="deleteMatch('${m.id}')"><i class="fa-solid fa-trash"></i></button></td>
       </tr>
-    `).join("") || '<tr><td colspan="5" style="text-align:center;color:var(--mut);padding:20px">Belum ada match.</td></tr>';
+    `).join("") || '<tr><td colspan="6" style="text-align:center;color:var(--mut);padding:20px">Belum ada match.</td></tr>';
     document.getElementById("ov-matches").textContent = list.length;
   });
 }
 function addMatch(){
   const date=document.getElementById("s-date").value;
+  const time=document.getElementById("s-time").value;
   const opp=document.getElementById("s-opp").value.trim();
   const tour=document.getElementById("s-tour").value.trim();
-  if(!date||!opp||!tour){ toast("Lengkapi data","error"); return; }
-  db.collection("schedule").add({ date, opp, tour, status: document.getElementById("s-status").value })
+  if(!date||!time||!opp||!tour){ toast("Lengkapi data termasuk jam main","error"); return; }
+  db.collection("schedule").add({ date, time, opp, tour, status: document.getElementById("s-status").value })
     .then(()=>{
       toast("Match ditambahkan ✓","success");
       document.getElementById("s-date").value="";
+      document.getElementById("s-time").value="";
       document.getElementById("s-opp").value="";
       document.getElementById("s-tour").value="";
     });
