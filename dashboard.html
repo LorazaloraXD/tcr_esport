@@ -7,7 +7,6 @@
 <title>TCR ESPORT — Player Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<!-- Firebase SDK (compat) -->
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <style>
@@ -142,7 +141,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
       <div class="card-head"><div class="card-ic"><i class="fa-solid fa-users"></i></div><div class="card-title">Roster (Read Only)</div></div>
       <div style="overflow-x:auto">
         <table class="dash-table">
-          <thead><tr><th>Player</th><th>Role</th><th>Status</th><th>KDA</th><th>WR</th></tr></thead>
+          <thead><tr><th>Player</th><th>Role</th><th>Status</th></tr></thead>
           <tbody id="dash-roster-body"></tbody>
         </table>
       </div>
@@ -189,9 +188,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 </div>
 
 <script>
-/* ============================================================
-   FIREBASE CONFIG
-   ============================================================ */
 const firebaseConfig = {
   apiKey: "AIzaSyCLFtPjVtT3BTck64nGoWtRY8URKC1C4uA",
   authDomain: "tcr-esport.firebaseapp.com",
@@ -204,16 +200,10 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
-/* ============================================================
-   GUARD — hanya player/manager/owner
-   ============================================================ */
 const session = localStorage.getItem("tcr_session");
 const role    = localStorage.getItem("tcr_role") || "guest";
 if(!session || role === "guest"){ location.href = "login.html"; }
 
-/* ============================================================
-   TAMPILKAN IDENTITAS DASAR
-   ============================================================ */
 document.getElementById("tb-avatar").textContent = (session||"U").charAt(0).toUpperCase();
 document.getElementById("avatar-uname").textContent = "@" + (session||"user").toLowerCase();
 document.getElementById("hh-user").textContent = (session||"player").toLowerCase();
@@ -229,87 +219,62 @@ if(role !== "manager" && role !== "owner"){
   document.getElementById("btn-manager").style.display = "none";
 }
 
-/* ============================================================
-   AMBIL DATA USER DARI FIRESTORE (email & verified)
-   ============================================================ */
-(async function loadAccountFromFirestore(){
-  const emailEl    = document.getElementById("set-email");
+/* ===== ACCOUNT SETTINGS FROM FIRESTORE ===== */
+(async function loadAccount(){
+  const emailEl = document.getElementById("set-email");
   const verifiedEl = document.getElementById("set-verified");
-
+  if(role === "owner"){
+    emailEl.textContent = "—";
+    verifiedEl.innerHTML = '<span class="pill verified">Verified</span>';
+    return;
+  }
   try {
-    /* Owner tidak ada di collection users — ditangani dari kode */
-    if(role === "owner"){
-      emailEl.textContent = "—";
-      verifiedEl.innerHTML = '<span class="pill verified">Verified</span>';
-      return;
-    }
-
     const snap = await db.collection("users").doc(session).get();
-    if(!snap.exists){
-      emailEl.textContent = "—";
-      verifiedEl.innerHTML = '<span class="pill unverified">Not Found</span>';
-      return;
-    }
+    if(!snap.exists){ emailEl.textContent="—"; verifiedEl.innerHTML='<span class="pill unverified">Not Found</span>'; return; }
     const me = snap.data();
     emailEl.textContent = me.email || "—";
     verifiedEl.innerHTML = me.emailVerified
       ? '<span class="pill verified">Verified</span>'
       : '<span class="pill unverified">Unverified</span>';
   } catch(ex){
-    console.warn("Gagal baca Firestore:", ex.message);
     emailEl.textContent = "—";
     verifiedEl.innerHTML = '<span class="pill unverified">Error</span>';
   }
 })();
 
-/* ============================================================
-   DATA ROSTER, MATCH, NEWS (masih localStorage)
-   ============================================================ */
-function loadOr(k,f){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):f; }catch(e){ return f; } }
+/* ===== REALTIME DATA ===== */
+db.collection("roster").onSnapshot(snap => {
+  const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
+  document.getElementById("dash-roster-body").innerHTML = list.map(p=>`
+    <tr><td><strong>${p.name}</strong></td><td>${p.role}</td>
+    <td><span class="pill ${p.status||"active"}">${p.status||"active"}</span></td></tr>
+  `).join("") || '<tr><td colspan="3" style="text-align:center;color:var(--mut);padding:20px">Belum ada player.</td></tr>';
+});
 
-const roster = loadOr("tcr_roster", [
-  { name:"ReaperAce", role:"Duelist / IGL", status:"captain", kda:4.2, wr:74 },
-  { name:"CrimsonRyu", role:"Support", status:"active", kda:3.8, wr:71 },
-  { name:"ShadowFang", role:"Controller", status:"active", kda:3.5, wr:69 },
-  { name:"BladeZero", role:"Initiator", status:"active", kda:3.9, wr:72 },
-  { name:"Phantom", role:"Sentinel / Analyst", status:"active", kda:3.1, wr:68 }
-]);
-const matches = loadOr("tcr_schedule", [
-  { date:"2026-10-24", opp:"Iron Vanguard", tour:"CoreRunner Semi-Pro League", status:"upcoming" },
-  { date:"2026-10-18", opp:"Nightfall", tour:"Semi-Pro League", status:"win" },
-  { date:"2026-10-11", opp:"Solar Clan", tour:"Semi-Pro League", status:"lose" }
-]);
-const news = loadOr("tcr_news", [
-  { cat:"Rekrutmen", title:"Phantom Resmi Bergabung", body:"TCR ESPORT menyambut Phantom sebagai Sentinel." }
-]);
+db.collection("schedule").onSnapshot(snap => {
+  const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
+  document.getElementById("dash-recent").innerHTML = list.slice(0,4).map(m=>`
+    <tr><td>${m.date}</td><td>${m.opp}</td>
+    <td><span class="pill ${m.status}">${m.status==="upcoming"?"Upcoming":m.status==="win"?"Win":"Lose"}</span></td></tr>
+  `).join("") || '<tr><td colspan="3" style="text-align:center;color:var(--mut);padding:20px">Belum ada match.</td></tr>';
+  document.getElementById("dash-schedule-body").innerHTML = list.map(m=>`
+    <tr><td>${m.date}</td><td>${m.opp}</td><td>${m.tour}</td>
+    <td><span class="pill ${m.status}">${m.status==="upcoming"?"Upcoming":m.status==="win"?"Win":"Lose"}</span></td></tr>
+  `).join("") || '<tr><td colspan="4" style="text-align:center;color:var(--mut);padding:20px">Belum ada match.</td></tr>';
+});
 
-document.getElementById("dash-roster-body").innerHTML = roster.map(p=>`
-  <tr><td><strong>${p.name}</strong></td><td>${p.role}</td>
-  <td><span class="pill ${p.status||"active"}">${p.status||"active"}</span></td>
-  <td>${p.kda||"-"}</td><td>${p.wr||"-"}%</td></tr>
-`).join("");
+db.collection("news").onSnapshot(snap => {
+  const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
+  document.getElementById("dash-news-list").innerHTML = list.map(n=>`
+    <div style="padding:16px;background:var(--ink);border:1px solid var(--ln);border-left:3px solid var(--fire);border-radius:6px">
+      <div style="font:700 10px var(--head);letter-spacing:1.5px;text-transform:uppercase;color:var(--ice);margin-bottom:6px">${n.cat||"Umum"}</div>
+      <div style="font:700 15px var(--head);color:var(--fire2);margin-bottom:6px">${n.title}</div>
+      <p style="color:var(--dim);font-size:.9rem">${n.body||""}</p>
+    </div>
+  `).join("") || '<div style="text-align:center;color:var(--mut);padding:20px">Belum ada berita.</div>';
+});
 
-document.getElementById("dash-recent").innerHTML = matches.slice(0,4).map(m=>`
-  <tr><td>${m.date}</td><td>${m.opp}</td>
-  <td><span class="pill ${m.status}">${m.status==="upcoming"?"Upcoming":m.status==="win"?"Win":"Lose"}</span></td></tr>
-`).join("");
-
-document.getElementById("dash-schedule-body").innerHTML = matches.map(m=>`
-  <tr><td>${m.date}</td><td>${m.opp}</td><td>${m.tour}</td>
-  <td><span class="pill ${m.status}">${m.status==="upcoming"?"Upcoming":m.status==="win"?"Win":"Lose"}</span></td></tr>
-`).join("");
-
-document.getElementById("dash-news-list").innerHTML = news.map(n=>`
-  <div style="padding:16px;background:var(--ink);border:1px solid var(--ln);border-left:3px solid var(--fire);border-radius:6px">
-    <div style="font:700 10px var(--head);letter-spacing:1.5px;text-transform:uppercase;color:var(--ice);margin-bottom:6px">${n.cat||"Umum"}</div>
-    <div style="font:700 15px var(--head);color:var(--fire2);margin-bottom:6px">${n.title}</div>
-    <p style="color:var(--dim);font-size:.9rem">${n.body}</p>
-  </div>
-`).join("");
-
-/* ============================================================
-   TABS & MENU
-   ============================================================ */
+/* ===== TABS ===== */
 function switchTab(name){
   document.querySelectorAll(".tab-page").forEach(p=>p.classList.remove("active"));
   document.getElementById("page-"+name).classList.add("active");
@@ -317,13 +282,13 @@ function switchTab(name){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function toggleAvatarMenu(){ document.getElementById("avatar-menu").classList.toggle("active"); }
-document.addEventListener("click",(e)=>{
+document.addEventListener("click",e=>{
   const m=document.getElementById("avatar-menu"), a=document.getElementById("tb-avatar");
   if(m.classList.contains("active") && !m.contains(e.target) && !a.contains(e.target)) m.classList.remove("active");
 });
 function logout(){
   ["tcr_session","tcr_role","tcr_login_type","tcr_google_email","tcr_google_picture","tcr_google_sub"].forEach(k=>localStorage.removeItem(k));
-  location.href = "index.html";
+  location.href="index.html";
 }
 </script>
 </body>
