@@ -7,6 +7,9 @@
 <title>TCR ESPORT — Player Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <style>
 :root{
   --bg:#0a0303;--ink:#070202;--s1:#140606;--s2:#1c0909;--s3:#2a1010;
@@ -63,6 +66,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .pill.upcoming{background:rgba(255,64,85,.15);color:var(--ice);border:1px solid var(--ice)}
 .pill.win{background:rgba(67,240,160,.15);color:var(--ok);border:1px solid rgba(67,240,160,.4)}
 .pill.lose{background:rgba(138,111,104,.15);color:var(--mut);border:1px solid var(--mut)}
+.pill.verified{background:rgba(67,240,160,.15);color:var(--ok);border:1px solid rgba(67,240,160,.4)}
+.pill.unverified{background:rgba(255,61,85,.15);color:var(--err);border:1px solid var(--err)}
 
 .btn3d{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:40px;padding:0 18px;border-radius:8px;background:var(--fire);color:#1a0602;font:700 12px var(--head);text-transform:uppercase;letter-spacing:.08em;box-shadow:0 5px 0 #a37a00;cursor:pointer}
 .btn3d:active{transform:translateY(4px);box-shadow:0 1px 0 #a37a00}
@@ -185,6 +190,21 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
 <script>
 /* ============================================================
+   FIREBASE CONFIG
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyCLFtPjVtT3BTck64nGoWtRY8URKC1C4uA",
+  authDomain: "tcr-esport.firebaseapp.com",
+  projectId: "tcr-esport",
+  storageBucket: "tcr-esport.firebasestorage.app",
+  messagingSenderId: "142552280154",
+  appId: "1:142552280154:web:dd57951ad2c36fa66bbc63",
+  measurementId: "G-TZDD5T2X80"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+/* ============================================================
    GUARD — hanya player/manager/owner
    ============================================================ */
 const session = localStorage.getItem("tcr_session");
@@ -192,40 +212,61 @@ const role    = localStorage.getItem("tcr_role") || "guest";
 if(!session || role === "guest"){ location.href = "login.html"; }
 
 /* ============================================================
-   AMBIL DATA USER DARI tcr_users_v2
+   TAMPILKAN IDENTITAS DASAR
    ============================================================ */
-function loadOr(k,f){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):f; }catch(e){ return f; } }
-const users = loadOr("tcr_users_v2", {});
-const me = users[session] || {};
-
-const email    = me.email || "—";
-const verified = me.emailVerified ? "Yes" : "No";
-
-/* Topbar & identitas */
 document.getElementById("tb-avatar").textContent = (session||"U").charAt(0).toUpperCase();
 document.getElementById("avatar-uname").textContent = "@" + (session||"user").toLowerCase();
 document.getElementById("hh-user").textContent = (session||"player").toLowerCase();
+document.getElementById("set-username").textContent = session || "—";
+document.getElementById("set-role").textContent = (role || "player").toLowerCase();
 
-/* Badge role */
 const rolePill = document.getElementById("role-pill");
 if(role === "owner") rolePill.innerHTML = `<i class="fa-solid fa-crown"></i><span>OWNER</span>`;
 else if(role === "manager") rolePill.innerHTML = `<i class="fa-solid fa-user-shield"></i><span>MANAGER</span>`;
 else rolePill.innerHTML = `<i class="fa-solid fa-user"></i><span>PLAYER</span>`;
 
-/* Settings fields */
-document.getElementById("set-username").textContent = session || "—";
-document.getElementById("set-role").textContent = (role || "player").toLowerCase();
-document.getElementById("set-email").textContent = email;
-document.getElementById("set-verified").textContent = verified;
-
-/* Sembunyikan tombol Manager Panel jika bukan manager/owner */
 if(role !== "manager" && role !== "owner"){
   document.getElementById("btn-manager").style.display = "none";
 }
 
 /* ============================================================
-   DATA ROSTER, MATCH, NEWS
+   AMBIL DATA USER DARI FIRESTORE (email & verified)
    ============================================================ */
+(async function loadAccountFromFirestore(){
+  const emailEl    = document.getElementById("set-email");
+  const verifiedEl = document.getElementById("set-verified");
+
+  try {
+    /* Owner tidak ada di collection users — ditangani dari kode */
+    if(role === "owner"){
+      emailEl.textContent = "—";
+      verifiedEl.innerHTML = '<span class="pill verified">Verified</span>';
+      return;
+    }
+
+    const snap = await db.collection("users").doc(session).get();
+    if(!snap.exists){
+      emailEl.textContent = "—";
+      verifiedEl.innerHTML = '<span class="pill unverified">Not Found</span>';
+      return;
+    }
+    const me = snap.data();
+    emailEl.textContent = me.email || "—";
+    verifiedEl.innerHTML = me.emailVerified
+      ? '<span class="pill verified">Verified</span>'
+      : '<span class="pill unverified">Unverified</span>';
+  } catch(ex){
+    console.warn("Gagal baca Firestore:", ex.message);
+    emailEl.textContent = "—";
+    verifiedEl.innerHTML = '<span class="pill unverified">Error</span>';
+  }
+})();
+
+/* ============================================================
+   DATA ROSTER, MATCH, NEWS (masih localStorage)
+   ============================================================ */
+function loadOr(k,f){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):f; }catch(e){ return f; } }
+
 const roster = loadOr("tcr_roster", [
   { name:"ReaperAce", role:"Duelist / IGL", status:"captain", kda:4.2, wr:74 },
   { name:"CrimsonRyu", role:"Support", status:"active", kda:3.8, wr:71 },
