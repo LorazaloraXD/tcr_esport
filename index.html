@@ -7,6 +7,8 @@
 <title>TCR ESPORT — THE CRIMSON REAPER</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700;0,800;1,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <style>
 :root{
   --bg:#0a0303;--ink:#070202;--s1:#140606;--s2:#1c0909;--s3:#2a1010;
@@ -106,7 +108,7 @@ section.sec{padding:clamp(56px,9vw,100px) 0}
 .sec h2{margin-top:10px;font:700 clamp(28px,4.4vw,46px)/1.05 var(--head);font-style:italic;text-transform:uppercase}
 .sec .sub{margin-top:12px;max-width:560px;color:var(--dim)}
 
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px;perspective:1200px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
 .feat{padding:26px 22px;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 45%),var(--s1);border:1px solid var(--ln2);border-top:2px solid var(--fire)}
 .feat i{width:48px;height:48px;display:grid;place-items:center;margin-bottom:18px;font-size:20px;color:var(--fire);border:1px solid var(--fire);border-radius:8px}
 .feat h3{font:700 16px var(--head);text-transform:uppercase;letter-spacing:.06em}
@@ -145,7 +147,6 @@ section.sec{padding:clamp(56px,9vw,100px) 0}
 .news-meta{font:700 10px var(--head);letter-spacing:1.5px;text-transform:uppercase;color:var(--ice);margin-bottom:8px}
 .news-card h3{font:700 16px var(--head);color:var(--fire2);margin-bottom:8px}
 .news-card p{color:var(--dim);font-size:14px}
-.news-card .ts{margin-top:12px;font-size:11px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
 
 footer{padding:36px 0 44px;color:var(--mut);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--ln2)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -201,7 +202,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a class="btn3d ghost" href="#recruitment">Open Recruitment</a>
     </div>
     <div class="facts">
-      <div><b>5</b><span>Core players</span></div>
+      <div><b id="stat-players">0</b><span>Core players</span></div>
       <div><b>72%</b><span>Win rate</span></div>
       <div><b>#4</b><span>Regional rank</span></div>
     </div>
@@ -260,115 +261,89 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div>
 
 <script>
-/* SEED OWNER DEFAULT */
-(function seedOwner(){
-  let users = {};
-  try { users = JSON.parse(localStorage.getItem("tcr_users_v2") || "{}"); } catch(e){}
-  if(!users["owner"]){
-    users["owner"] = { password:"owner123", role:"owner", banned:false, createdAt: Date.now() };
-    localStorage.setItem("tcr_users_v2", JSON.stringify(users));
-  }
-})();
-
-const DEFAULT_DATA = {
-  roster:[
-    { name:"ReaperAce", role:"Duelist / IGL", desc:"Kapten dengan clutch factor 94%." },
-    { name:"CrimsonRyu", role:"Support", desc:"Utility setup & positioning kelas atas." },
-    { name:"ShadowFang", role:"Controller", desc:"Pengendali medan tempur." },
-    { name:"BladeZero", role:"Initiator", desc:"Entry fragger tercepat di tim." },
-    { name:"Phantom", role:"Sentinel / Analyst", desc:"Analis strategi & anchor defense." }
-  ],
-  divisions:[
-    { game:"CoreRunner", rank:"Semi-Pro League", desc:"Divisi utama TCR ESPORT.", members:5 },
-    { game:"Valorant", rank:"Regional Scrim", desc:"Divisi ekspansi FPS taktis.", members:4 },
-    { game:"MLBB", rank:"Amateur Circuit", desc:"Divisi MOBA mobile.", members:5 }
-  ],
-  recruitment:[
-    { title:"Entry Fragger", role:"CoreRunner · Duelist", status:"open" },
-    { title:"Support / Utility", role:"CoreRunner · Support", status:"open" },
-    { title:"Content Creator", role:"Media · Video Editor", status:"closed" },
-    { title:"Analyst", role:"Esports · Strategy", status:"open" }
-  ],
-  matches:[
-    { date:"24 Okt 2026", opp:"Iron Vanguard", tour:"CoreRunner Semi-Pro League", status:"upcoming" },
-    { date:"31 Okt 2026", opp:"Solar Clan", tour:"Regional Playoff", status:"upcoming" },
-    { date:"18 Okt 2026", opp:"Nightfall", tour:"Semi-Pro League", status:"win" },
-    { date:"11 Okt 2026", opp:"Solar Clan", tour:"Semi-Pro League", status:"lose" },
-    { date:"04 Okt 2026", opp:"Abyss Esports", tour:"Semi-Pro League", status:"win" }
-  ],
-  news:[
-    { cat:"Rekrutmen", title:"Phantom Resmi Bergabung", body:"TCR ESPORT menyambut Phantom sebagai Sentinel sekaligus analis strategi untuk musim baru.", ts: Date.now()-86400000*3 },
-    { cat:"Turnamen", title:"Lolos ke Babak Playoff", body:"Kemenangan 3–1 atas Nightfall membawa TCR ESPORT ke babak playoff regional CoreRunner.", ts: Date.now()-86400000*6 },
-    { cat:"Sponsor", title:"Kolaborasi Baru", body:"Kerja sama baru dengan partner perangkat gaming lokal untuk musim 2026.", ts: Date.now()-86400000*10 },
-    { cat:"Pengumuman", title:"Jadwal Latihan Baru", body:"Latihan rutin dipindahkan ke Selasa & Kamis pukul 20.00 WIB.", ts: Date.now()-86400000*14 }
-  ]
+/* FIREBASE CONFIG */
+const firebaseConfig = {
+  apiKey: "AIzaSyCLFtPjVtT3BTck64nGoWtRY8URKC1C4uA",
+  authDomain: "tcr-esport.firebaseapp.com",
+  projectId: "tcr-esport",
+  storageBucket: "tcr-esport.firebasestorage.app",
+  messagingSenderId: "142552280154",
+  appId: "1:142552280154:web:dd57951ad2c36fa66bbc63",
+  measurementId: "G-TZDD5T2X80"
 };
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
 
-function loadOr(key, fallback){
-  try {
-    const v = localStorage.getItem(key);
-    return v ? JSON.parse(v) : fallback;
-  } catch(e){ return fallback; }
+/* RENDER FUNCTIONS + REAL-TIME SNAPSHOTS */
+function bindRealtime(){
+  /* ROSTER */
+  db.collection("roster").onSnapshot(snap => {
+    const list = []; snap.forEach(d => list.push({ id:d.id, ...d.data() }));
+    document.getElementById("stat-players").textContent = list.length;
+    document.getElementById("public-roster").innerHTML = list.map(p => `
+      <div class="feat">
+        <i class="fa-solid fa-khanda"></i>
+        <h3>${p.name}</h3>
+        <p>${p.role||""}${p.desc ? " — " + p.desc : ""}</p>
+      </div>
+    `).join("") || '<div style="color:var(--mut);padding:20px">Belum ada player.</div>';
+  });
+
+  /* DIVISIONS */
+  db.collection("divisions").onSnapshot(snap => {
+    const list = []; snap.forEach(d => list.push({ id:d.id, ...d.data() }));
+    document.getElementById("public-divisions").innerHTML = list.map(d => `
+      <div class="div-card">
+        <div class="game">${d.game}</div>
+        <div class="rank">${d.rank}</div>
+        <p>${d.desc||""}</p>
+        <div class="members">${d.members||0} members</div>
+      </div>
+    `).join("") || '<div style="color:var(--mut);padding:20px">Belum ada divisi.</div>';
+  });
+
+  /* RECRUITMENT */
+  db.collection("recruitment").onSnapshot(snap => {
+    const list = []; snap.forEach(d => list.push({ id:d.id, ...d.data() }));
+    document.getElementById("public-recruitment").innerHTML = list.map(r => `
+      <div class="rec-row">
+        <div>
+          <div class="rec-title">${r.title}</div>
+          <div class="rec-role">${r.role}</div>
+        </div>
+        <div class="rec-pill ${r.status}">${r.status}</div>
+        <button class="rec-apply" ${r.status==="closed"?"disabled":""}
+          onclick="alert('Hubungi manager untuk apply: ${r.title}')">
+          ${r.status==="closed"?"Closed":"Apply →"}
+        </button>
+      </div>
+    `).join("") || '<div style="color:var(--mut);padding:20px">Belum ada recruitment.</div>';
+  });
+
+  /* SCHEDULE / MATCH */
+  db.collection("schedule").onSnapshot(snap => {
+    const list = []; snap.forEach(d => list.push({ id:d.id, ...d.data() }));
+    document.getElementById("public-matches").innerHTML = list.map(m => `
+      <div class="match-row">
+        <div class="match-date">${m.date}</div>
+        <div class="match-vs">TCR ESPORT <span>VS</span> ${m.opp}</div>
+        <div class="match-badge ${m.status}">${m.status==="upcoming"?"Upcoming":m.status==="win"?"Win":"Lose"}</div>
+      </div>
+    `).join("") || '<div style="color:var(--mut);padding:20px">Belum ada match.</div>';
+  });
+
+  /* NEWS */
+  db.collection("news").onSnapshot(snap => {
+    const list = []; snap.forEach(d => list.push({ id:d.id, ...d.data() }));
+    document.getElementById("public-news").innerHTML = list.map(n => `
+      <article class="news-card">
+        <div class="news-meta">${n.cat || "Umum"}</div>
+        <h3>${n.title}</h3>
+        <p>${n.body}</p>
+      </article>
+    `).join("") || '<div style="color:var(--mut);padding:20px">Belum ada berita.</div>';
+  });
 }
-
-const rosterData      = loadOr("tcr_roster",      DEFAULT_DATA.roster);
-const divisionData    = loadOr("tcr_divisions",   DEFAULT_DATA.divisions);
-const recruitmentData = loadOr("tcr_recruitment", DEFAULT_DATA.recruitment);
-const matchData       = loadOr("tcr_schedule",    DEFAULT_DATA.matches);
-const newsData        = loadOr("tcr_news",        DEFAULT_DATA.news);
-
-document.getElementById("public-roster").innerHTML = rosterData.map(p => `
-  <div class="feat">
-    <i class="fa-solid fa-khanda"></i>
-    <h3>${p.name}</h3>
-    <p>${p.role || ""}${p.desc ? " — " + p.desc : ""}</p>
-  </div>
-`).join("");
-
-document.getElementById("public-divisions").innerHTML = divisionData.map(d => `
-  <div class="div-card">
-    <div class="game">${d.game}</div>
-    <div class="rank">${d.rank}</div>
-    <p>${d.desc}</p>
-    <div class="members">${d.members||0} members</div>
-  </div>
-`).join("");
-
-document.getElementById("public-recruitment").innerHTML = recruitmentData.map(r => `
-  <div class="rec-row">
-    <div>
-      <div class="rec-title">${r.title}</div>
-      <div class="rec-role">${r.role}</div>
-    </div>
-    <div class="rec-pill ${r.status}">${r.status}</div>
-    <button class="rec-apply" ${r.status==="closed"?"disabled":""}
-      onclick="alert('Hubungi manager untuk apply: ${r.title}')">
-      ${r.status==="closed"?"Closed":"Apply →"}
-    </button>
-  </div>
-`).join("");
-
-document.getElementById("public-matches").innerHTML = matchData.map(m => `
-  <div class="match-row">
-    <div class="match-date">${m.date}</div>
-    <div class="match-vs">TCR ESPORT <span>VS</span> ${m.opp}</div>
-    <div class="match-badge ${m.status}">${m.status==="upcoming"?"Upcoming":m.status==="win"?"Win":"Lose"}</div>
-  </div>
-`).join("");
-
-function fmtDate(ts){
-  const d = new Date(ts);
-  return d.toLocaleDateString("id-ID", {day:"numeric", month:"short", year:"numeric"});
-}
-
-document.getElementById("public-news").innerHTML = newsData.map(n => `
-  <article class="news-card">
-    <div class="news-meta">${n.cat || "Umum"}</div>
-    <h3>${n.title}</h3>
-    <p>${n.body}</p>
-    <div class="ts">${fmtDate(n.ts || Date.now())}</div>
-  </article>
-`).join("");
 
 /* SPLASH */
 const FORCE_SPLASH = true;
@@ -405,7 +380,7 @@ function buildSplashShards(){
   },4200);
 }
 
-/* NAVBAR DINAMIS BY ROLE */
+/* NAVBAR ROLE */
 function renderNavByRole(){
   const slot=document.getElementById("nav-auth");
   if(!slot)return;
@@ -431,17 +406,9 @@ function renderNavByRole(){
 }
 
 window.addEventListener("DOMContentLoaded", ()=>{
-  if(!FORCE_SPLASH){
-    let seen="0";
-    try{seen=localStorage.getItem("tcr_splash_seen_v4")||"0"}catch(e){}
-    if(seen==="1"){
-      const sp=document.getElementById("splash"); if(sp) sp.remove();
-      document.body.classList.remove("intro-lock");
-      renderNavByRole(); return;
-    }
-  }
   buildSplashShards();
   renderNavByRole();
+  bindRealtime();
 });
 
 document.getElementById("yr").textContent = new Date().getFullYear();
