@@ -15,7 +15,7 @@
   --ln:rgba(230,25,46,.10);--ln2:rgba(230,25,46,.24);
   --tx:#fff5ee;--dim:#c2a89e;--mut:#8a6f68;
   --fire:#f5b915;--fire2:#ffd84d;--ice:#ff4055;--ok:#43f0a0;--err:#ff3d55;
-  --pink:#ff7eb6;
+  --pink:#ff7eb6;--wa:#25d366;--ig:#e1306c;
   --head:'Chakra Petch',Inter,system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -109,7 +109,7 @@ section.sec{padding:clamp(56px,9vw,100px) 0}
 .sec h2{margin-top:10px;font:700 clamp(28px,4.4vw,46px)/1.05 var(--head);font-style:italic;text-transform:uppercase}
 .sec .sub{margin-top:12px;max-width:560px;color:var(--dim)}
 
-/* FILTER TIM (LADIES / LAKI / SEMUA) */
+/* FILTER TIM */
 .team-filter{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .tf-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:8px;background:var(--s1);border:1px solid var(--ln2);font:700 12px var(--head);text-transform:uppercase;letter-spacing:.1em;color:var(--dim);transition:.2s}
 .tf-btn i{font-size:13px}
@@ -137,17 +137,25 @@ section.sec{padding:clamp(56px,9vw,100px) 0}
 .div-card p{color:var(--dim);font-size:14px;margin-top:10px}
 .div-card .members{margin-top:12px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em}
 
+/* RECRUITMENT */
 .rec-list{display:flex;flex-direction:column;gap:12px;margin-top:30px}
-.rec-row{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:18px 20px;background:var(--s1);border:1px solid var(--ln2);border-left:3px solid var(--fire);border-radius:6px}
+.rec-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:18px 20px;background:var(--s1);border:1px solid var(--ln2);border-left:3px solid var(--fire);border-radius:6px}
+.rec-info{display:flex;flex-direction:column;gap:4px;min-width:0}
 .rec-title{font:700 15px var(--head);color:var(--fire2);text-transform:uppercase;letter-spacing:.06em}
-.rec-role{font-size:13px;color:var(--dim);margin-top:4px}
+.rec-role{font-size:13px;color:var(--dim)}
+.rec-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
 .rec-pill{padding:5px 12px;border-radius:6px;font:700 10.5px var(--head);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
 .rec-pill.open{background:rgba(67,240,160,.15);color:var(--ok);border:1px solid rgba(67,240,160,.4)}
 .rec-pill.closed{background:rgba(138,111,104,.15);color:var(--mut);border:1px solid var(--mut)}
-.rec-apply{padding:8px 14px;border-radius:6px;background:var(--fire);color:#1a0602;font:700 11.5px var(--head);text-transform:uppercase;letter-spacing:.08em;cursor:pointer}
-.rec-apply:disabled{opacity:.4;cursor:not-allowed}
+.rec-apply{padding:8px 14px;border-radius:6px;font:700 11.5px var(--head);text-transform:uppercase;letter-spacing:.08em;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:.15s;border:1px solid transparent}
+.rec-apply.wa{background:rgba(37,211,102,.15);color:var(--wa);border-color:rgba(37,211,102,.5)}
+.rec-apply.wa:hover{background:var(--wa);color:#03210f;border-color:var(--wa)}
+.rec-apply.ig{background:rgba(225,48,108,.15);color:var(--ig);border-color:rgba(225,48,108,.5)}
+.rec-apply.ig:hover{background:var(--ig);color:#fff;border-color:var(--ig)}
+.rec-apply:disabled,.rec-apply.disabled{opacity:.4;cursor:not-allowed;pointer-events:none}
+.rec-apply i{font-size:12px}
 
-/* MATCH — sekarang dengan JAM */
+/* MATCH */
 .match-list{display:flex;flex-direction:column;gap:12px;margin-top:30px}
 .match-row{display:grid;grid-template-columns:140px 1fr auto;gap:16px;align-items:center;padding:16px 20px;background:var(--s1);border:1px solid var(--ln2);border-left:3px solid var(--ice);border-radius:6px}
 .match-date{font:700 12px var(--head);color:var(--fire);letter-spacing:.08em;text-transform:uppercase;display:flex;flex-direction:column;gap:4px}
@@ -160,6 +168,7 @@ section.sec{padding:clamp(56px,9vw,100px) 0}
 .match-badge.win{background:rgba(67,240,160,.15);color:var(--ok);border:1px solid rgba(67,240,160,.4)}
 .match-badge.lose{background:rgba(138,111,104,.15);color:var(--mut);border:1px solid var(--mut)}
 
+/* NEWS */
 .news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:40px}
 .news-card{padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 45%),var(--s1);border:1px solid var(--ln2);border-left:3px solid var(--fire);border-radius:6px;position:relative;overflow:hidden}
 .news-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--ice),var(--fire2));opacity:.5}
@@ -175,7 +184,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
   .stage{order:-1;min-height:300px}
   .cube{--s:160px;--half:80px}
-  .rec-row{grid-template-columns:1fr;gap:8px}
+  .rec-row{grid-template-columns:1fr;gap:10px}
+  .rec-actions{justify-content:flex-start}
   .match-row{grid-template-columns:1fr;gap:6px}
 }
 @media(max-width:560px){.grid4{grid-template-columns:minmax(0,1fr)}}
@@ -245,7 +255,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <h2>Meet the Reapers</h2>
   <p class="sub">Roster publik TCR ESPORT. Pilih tim <b style="color:var(--ice)">Ladies</b> atau <b style="color:var(--fire2)">Laki-laki</b> di bawah.</p>
 
-  <!-- FILTER TIM: SEMUA / LADIES / LAKI-LAKI -->
   <div class="team-filter" id="team-filter">
     <button class="tf-btn active" data-team="all" onclick="setTeamFilter('all')">
       <i class="fa-solid fa-users"></i> Semua Tim <span class="tf-count" id="cnt-all">0</span>
@@ -271,7 +280,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="sec" id="recruitment" style="padding-top:0"><div class="wrap">
   <div class="kicker">Recruitment</div>
   <h2>Open Recruitment</h2>
-  <p class="sub">Posisi yang sedang dibuka. Hubungi manager untuk pendaftaran.</p>
+  <p class="sub">Posisi yang sedang dibuka. Klik <b style="color:var(--wa)">WhatsApp</b> atau <b style="color:var(--ig)">Instagram</b> untuk mendaftar.</p>
   <div class="rec-list" id="public-recruitment"></div>
 </div></section>
 
@@ -307,9 +316,31 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
+/* ============================================================
+   KONTAK TIM — GANTI NOMOR WA & USERNAME IG DI SINI
+   ============================================================ */
+const CONTACT = {
+  // Format WA: kode negara tanpa +, contoh 6281234567890
+  waNumber: "6281234567890",
+  // Username IG tanpa @, contoh "tcresport"
+  igUser: "tcresport"
+};
+
+/* Helper: buat link WhatsApp dengan pesan otomatis */
+function buildWaLink(positionTitle, roleText){
+  const msg = encodeURIComponent(
+    `Halo TCR ESPORT! 👋\n\nSaya ingin mendaftar untuk posisi *${positionTitle}* (${roleText || "-"}).\n\nBerikut data saya:\n• Nama/IGN: \n• Umur: \n• Rank: \n• Pengalaman: \n\nTerima kasih!`
+  );
+  return `https://wa.me/${CONTACT.waNumber}?text=${msg}`;
+}
+/* Helper: buat link Instagram */
+function buildIgLink(){
+  return `https://instagram.com/${CONTACT.igUser}`;
+}
+
 /* ===== STATE ROSTER + FILTER TIM ===== */
 let rosterCache = [];
-let currentTeamFilter = "all"; // "all" | "female" | "male"
+let currentTeamFilter = "all";
 
 function renderRoster(){
   const wrapEl = document.getElementById("public-roster");
@@ -381,22 +412,37 @@ function bindRealtime(){
     `).join("") || '<div style="color:var(--mut);padding:20px">Belum ada divisi.</div>';
   });
 
-  /* RECRUITMENT */
+  /* RECRUITMENT — DENGAN TOMBOL WA + IG */
   db.collection("recruitment").onSnapshot(snap => {
     const list = []; snap.forEach(d => list.push({ id:d.id, ...d.data() }));
-    document.getElementById("public-recruitment").innerHTML = list.map(r => `
+    document.getElementById("public-recruitment").innerHTML = list.map(r => {
+      const isClosed = r.status === "closed";
+      const waLink = buildWaLink(r.title, r.role);
+      const igLink = buildIgLink();
+      return `
       <div class="rec-row">
-        <div>
+        <div class="rec-info">
           <div class="rec-title">${r.title}</div>
           <div class="rec-role">${r.role}</div>
         </div>
-        <div class="rec-pill ${r.status}">${r.status}</div>
-        <button class="rec-apply" ${r.status==="closed"?"disabled":""}
-          onclick="alert('Hubungi manager untuk apply: ${r.title}')">
-          ${r.status==="closed"?"Closed":"Apply →"}
-        </button>
+        <div class="rec-actions">
+          <span class="rec-pill ${r.status}">${r.status}</span>
+          <a class="rec-apply wa ${isClosed ? "disabled" : ""}"
+             href="${isClosed ? "#" : waLink}"
+             target="_blank" rel="noopener"
+             ${isClosed ? 'aria-disabled="true"' : ""}>
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          </a>
+          <a class="rec-apply ig ${isClosed ? "disabled" : ""}"
+             href="${isClosed ? "#" : igLink}"
+             target="_blank" rel="noopener"
+             ${isClosed ? 'aria-disabled="true"' : ""}>
+            <i class="fa-brands fa-instagram"></i> Instagram
+          </a>
+        </div>
       </div>
-    `).join("") || '<div style="color:var(--mut);padding:20px">Belum ada recruitment.</div>';
+      `;
+    }).join("") || '<div style="color:var(--mut);padding:20px">Belum ada recruitment.</div>';
   });
 
   /* SCHEDULE / MATCH — DENGAN JAM MAIN */
@@ -428,7 +474,6 @@ function bindRealtime(){
 }
 
 /* SPLASH */
-const FORCE_SPLASH = true;
 function buildSplashShards(){
   const c=document.getElementById("shardContainer");
   if(!c)return;
