@@ -74,7 +74,6 @@ function setTeamFilter(team){
 
 
 function bindRealtime(){
-  /* ROSTER */
   db.collection("roster").onSnapshot(snap => {
     const list = []; snap.forEach(d => list.push({ id:d.id, ...d.data() }));
     rosterCache = list;
