@@ -12,20 +12,17 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
 const CONTACT = {
-  // Format WA: kode negara tanpa +, contoh 6281234567890
   waNumber: "6285175162336",
-  // Username IG tanpa @, contoh "tcresport"
   igUser: "tcresports1"
 };
 
-/* Helper: buat link WhatsApp dengan pesan otomatis */
 function buildWaLink(positionTitle, roleText){
   const msg = encodeURIComponent(
     `Halo TCR ESPORT! 👋\n\nSaya ingin mendaftar untuk posisi *${positionTitle}* (${roleText || "-"}).\n\nBerikut data saya:\n• Nama/IGN: \n• Umur: \n• Rank: \n• Pengalaman: \n\nTerima kasih!`
   );
   return `https://wa.me/${CONTACT.waNumber}?text=${msg}`;
 }
-/* Helper: buat link Instagram */
+
 function buildIgLink(){
   return `https://instagram.com/${CONTACT.igUser}`;
 }
