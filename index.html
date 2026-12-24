@@ -144,9 +144,11 @@ function bindRealtime(){
     const wins   = list.filter(m => m.status === "win").length;
     const loses  = list.filter(m => m.status === "lose").length;
     const played = wins + loses;
-    const winrate = played > 0 ? Math.round((wins / played) * 100) : 0;
-    const el = document.getElementById("public-winrate");
-    if (el) el.textContent = winrate + "%";
+    if (played > 0) {
+      const winrate = Math.round((wins / played) * 100);
+      const el = document.getElementById("public-winrate");
+      if (el) el.textContent = winrate + "%";
+    }
   });
 
   db.collection("news").onSnapshot(snap => {
@@ -163,8 +165,13 @@ function bindRealtime(){
   db.collection("settings").doc("public").onSnapshot(snap=>{
     const data = snap.exists ? snap.data() : {};
     const rank = data.rankClans || "#4";
-    const el = document.getElementById("public-rank");
-    if(el) el.textContent = rank;
+    const elRank = document.getElementById("public-rank");
+    if(elRank) elRank.textContent = rank;
+
+    if (typeof data.winrateManual === "number") {
+      const elWr = document.getElementById("public-winrate");
+      if (elWr) elWr.textContent = data.winrateManual + "%";
+    }
   });
 }
 
