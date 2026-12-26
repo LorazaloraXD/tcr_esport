@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0303"><title>TCR ESPORT — Control Manager</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script><style>:root{--bg:#0a0303;--ink:#070202;--s1:#140606;--s2:#1c0909;--s3:#2a1010;--ln:rgba(230,25,46,.10);--ln2:rgba(230,25,46,.24);--tx:#fff5ee;--dim:#c2a89e;--mut:#8a6f68;--fire:#f5b915;--fire2:#ffd84d;--ice:#ff4055;--ok:#43f0a0;--warn:#ffb300;--err:#ff3d55;--pink:#ff7eb6;--head:'Chakra Petch',Inter,system-ui,sans-serif}*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}html{color-scheme:dark;scroll-behavior:smooth}body{min-height:100svh;color:var(--tx);font-size:14px;line-height:1.45;overflow-x:hidden;padding-bottom:calc(96px + env(safe-area-inset-bottom));background:radial-gradient(40rem 24rem at 100% -5%,rgba(245,185,21,.12),transparent 60%),var(--bg);background-attachment:fixed}button{font:inherit;color:inherit;cursor:pointer;border:0;background:0 0}input,select,textarea{font-family:inherit}.topbar{position:sticky;top:0;z-index:300;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));background:rgba(10,3,3,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln2)}.topbar:after{content:"";position:absolute;left:0;bottom:-1px;width:140px;height:2px;background:var(--fire)}.tb-left,.tb-right{display:flex;align-items:center;gap:10px;min-width:0}.tb-logo{width:38px;height:38px;overflow:hidden;flex:none;background:var(--s2);border:1px solid var(--fire);border-radius:8px}.tb-logo img{width:100%;height:100%;object-fit:cover;display:block}.tb-brand{font:700 15px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;font-style:italic}.tb-brand span{color:var(--fire)}.tb-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;background:var(--s1);border:1px solid var(--ln2);font:600 11.5px var(--head);white-space:nowrap;border-radius:6px}.tb-pill i{color:var(--fire)}.tb-pill.manager{background:linear-gradient(135deg,var(--fire),#c98f06);color:#1a0602;border-color:var(--fire2)}.tb-pill.manager i{color:#1a0602}.tb-avatar{width:36px;height:36px;background:var(--fire);color:#1a0602;font-weight:800;display:grid;place-items:center;flex:none;border-radius:8px;overflow:hidden}.avatar-menu{position:fixed;top:60px;right:14px;z-index:400;display:none;min-width:210px;padding:6px;background:var(--s2);border:1px solid var(--ln2);border-top:2px solid var(--fire);box-shadow:0 24px 60px rgba(0,0,0,.6);border-radius:8px}.avatar-menu.active{display:block}.avatar-menu>div{padding:8px 12px;font-size:12px;color:var(--mut)}.avatar-menu button{width:100%;display:flex;gap:10px;align-items:center;padding:10px 12px;font-size:13px;font-weight:600;text-align:left;border-radius:6px}.avatar-menu button:hover{background:var(--s3)}.avatar-menu .danger{color:var(--err)}.shell{width:min(100%,1180px);margin:0 auto;padding:18px 14px}.tab-page{display:none}.tab-page.active{display:block;animation:fadeIn .25s ease}@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.nav{position:fixed;z-index:250;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));display:flex;padding:0 0 env(safe-area-inset-bottom);background:rgba(10,3,3,.96);border:1px solid var(--ln2);border-top:2px solid var(--fire);border-radius:8px;box-shadow:0 -12px 30px rgba(0,0,0,.45)}.nav-btn{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 4px 9px;font:600 9.5px var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);transition:.2s;border-radius:6px}.nav-btn i{font-size:17px}.nav-btn:hover{color:var(--tx)}.nav-btn.active{color:var(--fire)}.nav-btn.active:before{content:"";position:absolute;top:0;left:20%;right:20%;height:3px;background:var(--fire);border-radius:2px}.card{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 40%),var(--s1);border:1px solid var(--ln2);border-left:3px solid var(--fire);padding:20px;margin-bottom:16px;border-radius:6px}.card-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--ln)}.card-ic{width:34px;height:34px;display:grid;place-items:center;background:rgba(245,185,21,.16);color:var(--fire2);font-size:14px;flex:none;border-radius:8px;border:1px solid var(--fire)}.card-title{font:700 15px/1.1 var(--head);letter-spacing:.1em;text-transform:uppercase}.mgr-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:16px;padding:clamp(16px,2.4vw,26px);border:1px solid var(--ln2);border-left:4px solid var(--fire);background:linear-gradient(100deg,rgba(245,185,21,.2),transparent 60%),var(--s1);border-radius:6px}.mh-k{font:600 11px var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--fire)}.mh-t{margin-top:6px;font:700 clamp(20px,3vw,30px)/1.1 var(--head);text-transform:uppercase;font-style:italic}.mh-t b{color:var(--ice)}.mh-stats{display:flex;gap:clamp(14px,3vw,34px);flex-wrap:wrap}.mh-s{display:flex;flex-direction:column}.mh-s span{font:700 clamp(20px,3vw,30px)/1 var(--head);color:var(--fire2)}.mh-s i{margin-top:5px;font:600 10.5px var(--head);font-style:normal;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}.dash-table{width:100%;border-collapse:collapse;font-size:.88rem}.dash-table th{text-align:left;color:var(--mut);font-size:.7rem;letter-spacing:1.2px;text-transform:uppercase;padding:10px;border-bottom:1px solid var(--ln2);font-family:var(--head);font-weight:700}.dash-table td{padding:12px 10px;border-bottom:1px solid var(--ln);font-size:.92rem;vertical-align:middle}.dash-table tr:hover td{background:rgba(245,185,21,.06)}.pill{display:inline-block;padding:4px 10px;border-radius:6px;font-size:.68rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;font-family:var(--head)}.pill.active{background:rgba(67,240,160,.15);color:var(--ok);border:1px solid rgba(67,240,160,.4)}.pill.captain{background:rgba(245,185,21,.18);color:var(--fire2);border:1px solid var(--fire)}.pill.upcoming{background:rgba(255,64,85,.15);color:var(--ice);border:1px solid var(--ice)}.pill.win{background:rgba(67,240,160,.15);color:var(--ok);border:1px solid rgba(67,240,160,.4)}.pill.lose{background:rgba(138,111,104,.15);color:var(--mut);border:1px solid var(--mut)}.pill.pending{background:rgba(255,179,0,.15);color:var(--warn);border:1px solid var(--warn)}.pill.banned{background:rgba(255,61,85,.15);color:var(--err);border:1px solid var(--err)}.pill.open{background:rgba(67,240,160,.15);color:var(--ok);border:1px solid rgba(67,240,160,.4)}.pill.closed{background:rgba(138,111,104,.15);color:var(--mut);border:1px solid var(--mut)}.pill.male{background:rgba(67,240,160,.15);color:var(--ok);border:1px solid rgba(67,240,160,.4)}.pill.female{background:rgba(255,126,182,.18);color:var(--pink);border:1px solid var(--pink)}.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font:600 10.5px var(--head);text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}.field input,.field select,.field textarea{background:var(--ink);border:1px solid var(--ln2);border-bottom:2px solid var(--ln2);color:var(--tx);border-radius:6px;padding:10px 12px;font-size:13.5px;outline:0;width:100%}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--fire)}.btn3d{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 22px;border-radius:8px;background:var(--fire);color:#1a0602;font:700 13px var(--head);text-transform:uppercase;letter-spacing:.1em;box-shadow:0 6px 0 #a37a00,0 14px 22px rgba(0,0,0,.55);cursor:pointer}.btn3d:active{transform:translateY(5px);box-shadow:0 1px 0 #a37a00}.btn3d.ghost{background:var(--s2);color:var(--tx);box-shadow:0 6px 0 #050403}.btn3d.sm{height:34px;padding:0 14px;font-size:11.5px}.btn3d.danger{background:var(--err);color:#fff;box-shadow:0 6px 0 #7a0a10}.btn3d.ok{background:var(--ok);color:#03210f;box-shadow:0 6px 0 #0b6b3a}.btn3d:disabled{opacity:.5;cursor:not-allowed;box-shadow:0 3px 0 #6a5000}.toast-wrap{position:fixed;top:68px;right:14px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}.toast{padding:12px 16px;background:var(--s2);border:1px solid var(--ln2);border-left:4px solid var(--fire);font-size:13px;font-weight:600;min-width:220px;max-width:320px;box-shadow:0 14px 34px rgba(0,0,0,.45);border-radius:6px;pointer-events:auto}.toast.success{border-left-color:var(--ok)}.toast.error{border-left-color:var(--err)}.tcr-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(5px);z-index:99999;align-items:center;justify-content:center;padding:20px}.tcr-modal-overlay.active{display:flex}.tcr-modal-box{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 40%),#140606;border:1px solid var(--fire);border-radius:14px;padding:28px 24px;width:360px;max-width:100%;text-align:center;box-shadow:0 0 40px rgba(245,185,21,.25),0 20px 60px rgba(0,0,0,.7);animation:tcrModalIn .22s ease}@keyframes tcrModalIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}.tcr-modal-icon{width:58px;height:58px;margin:0 auto 14px;display:grid;place-items:center;background:rgba(255,61,85,.14);border:1px solid rgba(255,61,85,.45);border-radius:50%;color:var(--err);font-size:22px}.tcr-modal-title{color:var(--fire2);font:700 18px/1.2 var(--head);margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em}.tcr-modal-text{color:var(--dim);font-size:13px;margin:0 0 22px;line-height:1.5}.tcr-modal-actions{display:flex;gap:12px;justify-content:center}.tcr-btn-cancel{flex:1;padding:11px 0;background:var(--s2);color:var(--tx);border:1px solid var(--ln2);border-radius:10px;cursor:pointer;font:700 12px var(--head);text-transform:uppercase;letter-spacing:.08em;transition:.2s}.tcr-btn-cancel:hover{background:var(--s3);border-color:var(--dim)}.tcr-btn-delete{flex:1;padding:11px 0;background:linear-gradient(135deg,#ff3d55,#c9182f);color:#fff;border:none;border-radius:10px;cursor:pointer;font:700 12px var(--head);text-transform:uppercase;letter-spacing:.08em;transition:.2s;box-shadow:0 4px 0 #7a0a10}.tcr-btn-delete:hover{filter:brightness(1.1)}.tcr-btn-delete:active{transform:translateY(3px);box-shadow:0 1px 0 #7a0a10}.photo-preview{width:64px;height:64px;border-radius:8px;object-fit:cover;border:1px solid var(--ln2);background:var(--ink);display:none}.photo-preview.show{display:block}@media(min-width:900px){body{padding:0 0 40px 0}.nav{left:0;right:0;top:61px;bottom:auto;width:auto;height:48px;padding:0 max(14px,calc((100vw - 1120px)/ 2));flex-direction:row;justify-content:flex-start;gap:4px;border:0;border-bottom:1px solid var(--ln2);border-radius:0;background:rgba(10,3,3,.96);backdrop-filter:blur(14px)}.nav-btn{flex:none;flex-direction:row;gap:9px;min-height:48px;padding:0 20px;font-size:12px}.nav-btn i{font-size:14px}.nav-btn.active:before{top:auto;bottom:0;left:0;right:0;width:auto;height:3px;border-radius:0}.shell{padding-top:78px;padding-left:14px;padding-right:14px}.topbar{padding-left:max(14px,calc((100vw - 1120px)/ 2));padding-right:max(14px,calc((100vw - 1120px)/ 2))}}@media(max-width:760px){.tb-brand{font-size:13px}.tb-pill:not(.manager){display:none}.shell{padding:14px 12px}.card{padding:16px}}</style></head><body><div class="topbar"><div class="tb-left"><div class="tb-logo"><img src="assets/emblem.png" alt="TCR"></div><div class="tb-brand">TCR<span> ESPORT</span></div><div class="tb-pill manager" id="role-badge"><i class="fa-solid fa-user-shield"></i><span>MANAGER</span></div></div><div class="tb-right"><div class="tb-pill"><i class="fa-solid fa-users"></i><span id="ov-users-count">0</span> accounts</div><button class="tb-avatar" id="tb-avatar" onclick="toggleAvatarMenu()">M</button></div></div><div class="avatar-menu" id="avatar-menu"><div id="avatar-uname">@manager</div><button onclick="location.href=&#34;dashboard.html&#34;"><i class="fa-solid fa-user"></i>Player Dashboard</button> <button onclick="location.href=&#34;index.html&#34;"><i class="fa-solid fa-house"></i>Beranda Publik</button> <button class="danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i>Logout</button></div><nav class="nav" id="main-nav"><button class="nav-btn active" data-tab="home" onclick="switchTab(&#34;home&#34;)"><i class="fa-solid fa-gauge-high"></i><span>Overview</span></button> <button class="nav-btn" data-tab="roster" onclick="switchTab(&#34;roster&#34;)"><i class="fa-solid fa-users"></i><span>Roster</span></button> <button class="nav-btn" data-tab="schedule" onclick="switchTab(&#34;schedule&#34;)"><i class="fa-solid fa-calendar"></i><span>Match</span></button> <button class="nav-btn" data-tab="divisions" onclick="switchTab(&#34;divisions&#34;)"><i class="fa-solid fa-gamepad"></i><span>Divisi</span></button> <button class="nav-btn" data-tab="recruit" onclick="switchTab(&#34;recruit&#34;)"><i class="fa-solid fa-user-plus"></i><span>Recruit</span></button> <button class="nav-btn" data-tab="news" onclick="switchTab(&#34;news&#34;)"><i class="fa-solid fa-newspaper"></i><span>News</span></button> <button class="nav-btn" data-tab="staff" id="nav-staff" onclick="switchTab(&#34;staff&#34;)"><i class="fa-solid fa-user-shield"></i><span>Staff</span></button></nav><div class="shell"><div class="tab-page active" id="page-home"><div class="mgr-hero"><div class="mh-main"><div class="mh-k">Control Manager</div><div class="mh-t">Halo, <b id="mgr-name">manager</b></div></div><div class="mh-stats"><div class="mh-s"><span id="ov-roster">0</span><i>Players</i></div><div class="mh-s"><span id="ov-matches">0</span><i>Matches</i></div><div class="mh-s"><span id="ov-winrate">0%</span><i>Win Rate</i></div><div class="mh-s"><span id="ov-rank">#4</span><i>Rank Clan</i></div><div class="mh-s"><span id="ov-news">0</span><i>News</i></div><div class="mh-s"><span id="ov-staff">0</span><i>Staff</i></div></div></div><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-clock-rotate-left"></i></div><div class="card-title">Recent Activity</div></div><div id="activity-log" style="display:flex;flex-direction:column;gap:10px;font-size:.88rem;color:var(--dim)"></div></div></div><div class="tab-page" id="page-roster"><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-user-plus"></i></div><div class="card-title" id="roster-form-title">Tambah Player</div></div><div class="fgrid"><div class="field"><label>Nama / IGN</label><input id="f-name" placeholder="ReaperAce"></div><div class="field"><label>Role</label> <select id="f-role"><option>Duelist</option><option>Rusher</option><option>Tanker</option><option>Support</option><option>Controller</option><option>Initiator</option><option>Sentinel / Analyst</option></select></div><div class="field"><label>Status</label> <select id="f-status"><option value="active">Active</option><option value="captain">Captain</option><option value="pending">Pending</option><option value="banned">Banned</option></select></div><div class="field"><label>Tim / Gender</label> <select id="f-gender"><option value="male">♂ Male / Laki-laki</option><option value="female">♀ Female / Ladies</option></select></div><div class="field"><label>Deskripsi Singkat</label><input id="f-desc" placeholder="Kapten dengan clutch factor 94%."></div></div><div style="margin-top:14px;display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap"><div class="field" style="flex:1;min-width:220px"><label>Foto Player (upload, otomatis kompres)</label> <input id="f-photo" type="file" accept="image/*" onchange="previewPhoto(event)"></div><img id="photo-preview" class="photo-preview" alt="Preview"></div><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn3d" onclick="savePlayer()"><i class="fa-solid fa-floppy-disk"></i> <span id="save-btn-label">Simpan Player</span></button> <button class="btn3d ghost" onclick="resetPlayerForm()">Reset</button> <span id="edit-hint" style="align-self:center;color:var(--mut);font-size:12px"></span></div></div><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-users"></i></div><div class="card-title">Roster Management</div></div><div style="overflow-x:auto"><table class="dash-table"><thead><tr><th>Foto</th><th>Player</th><th>Role</th><th>Gender</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="roster-body"></tbody></table></div></div></div><div class="tab-page" id="page-schedule"><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-calendar-plus"></i></div><div class="card-title">Tambah Match</div></div><div class="fgrid"><div class="field"><label>Tanggal</label><input id="s-date" type="date"></div><div class="field"><label>Jam Main</label><input id="s-time" type="time" step="60"></div><div class="field"><label>Lawan</label><input id="s-opp" placeholder="Iron Vanguard"></div><div class="field"><label>Turnamen</label><input id="s-tour" placeholder="CoreRunner Semi-Pro League"></div><div class="field"><label>Status</label> <select id="s-status"><option value="upcoming">Upcoming</option><option value="win">Win</option><option value="lose">Lose</option></select></div></div><div style="margin-top:14px"><button class="btn3d" onclick="addMatch()"><i class="fa-solid fa-plus"></i> Tambah Match</button></div></div><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-calculator"></i></div><div class="card-title">Kalkulator Win Rate &amp; Rank</div></div><div class="fgrid"><div class="field"><label>Rank Clan</label><input id="k-rank" placeholder="#4"></div><div class="field"><label>Win (menang)</label><input id="k-win" type="number" min="0" placeholder="0"></div><div class="field"><label>Lose (kalah)</label><input id="k-lose" type="number" min="0" placeholder="0"></div></div><div style="margin-top:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="btn3d" onclick="applyRankAndCalc()"><i class="fa-solid fa-floppy-disk"></i> Simpan Rank &amp; Win Rate</button> <button class="btn3d ghost" onclick="calcWinrate()"><i class="fa-solid fa-equals"></i> Hitung</button> <span id="k-result" style="color:var(--fire2);font:700 14px var(--head)">Win Rate: —</span></div></div><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-chart-line"></i></div><div class="card-title">Match Schedule</div></div><div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px;font-size:13px;color:var(--dim)"><span>Menang: <b id="sc-win" style="color:var(--ok)">0</b></span> <span>Kalah: <b id="sc-lose" style="color:var(--err)">0</b></span> <span>Win Rate: <b id="sc-winrate" style="color:var(--fire2)">0%</b></span></div><div style="overflow-x:auto"><table class="dash-table"><thead><tr><th>Tanggal</th><th>Jam</th><th>Lawan</th><th>Turnamen</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="schedule-body"></tbody></table></div></div></div><div class="tab-page" id="page-divisions"><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-gamepad"></i></div><div class="card-title">Tambah Divisi</div></div><div class="fgrid"><div class="field"><label>Game</label><input id="d-game" placeholder="CoreRunner"></div><div class="field"><label>Rank / Tier</label><input id="d-rank" placeholder="Semi-Pro League"></div><div class="field"><label>Deskripsi</label><input id="d-desc" placeholder="Divisi utama TCR ESPORT."></div><div class="field"><label>Members</label><input id="d-members" type="number" placeholder="5"></div></div><div style="margin-top:14px"><button class="btn3d" onclick="addDivision()"><i class="fa-solid fa-plus"></i> Tambah Divisi</button></div></div><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-layer-group"></i></div><div class="card-title">Divisions</div></div><div style="overflow-x:auto"><table class="dash-table"><thead><tr><th>Game</th><th>Rank</th><th>Desc</th><th>Members</th><th>Aksi</th></tr></thead><tbody id="division-body"></tbody></table></div></div></div><div class="tab-page" id="page-recruit"><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-user-plus"></i></div><div class="card-title">Tambah Recruitment</div></div><div class="fgrid"><div class="field"><label>Posisi</label><input id="r-title" placeholder="Entry Fragger"></div><div class="field"><label>Role / Divisi</label><input id="r-role" placeholder="CoreRunner · Duelist"></div><div class="field"><label>Status</label> <select id="r-status"><option value="open">Open</option><option value="closed">Closed</option></select></div></div><div style="margin-top:14px"><button class="btn3d" onclick="addRecruit()"><i class="fa-solid fa-plus"></i> Tambah Recruitment</button></div></div><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-bullhorn"></i></div><div class="card-title">Open Recruitment</div></div><div style="overflow-x:auto"><table class="dash-table"><thead><tr><th>Title</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="recruit-body"></tbody></table></div></div></div><div class="tab-page" id="page-news"><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-pen-to-square"></i></div><div class="card-title">Publish News</div></div><div class="fgrid"><div class="field"><label>Kategori</label> <select id="n-cat"><option>Rekrutmen</option><option>Turnamen</option><option>Sponsor</option><option>Pengumuman</option><option>Umum</option></select></div><div class="field"><label>Judul</label><input id="n-title" placeholder="Phantom Resmi Bergabung"></div></div><div class="field" style="margin-top:12px"><label>Isi</label><textarea id="n-body" placeholder="Tulis isi berita..."></textarea></div><div style="margin-top:14px"><button class="btn3d" onclick="addNews()"><i class="fa-solid fa-paper-plane"></i> Publish</button></div></div><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-newspaper"></i></div><div class="card-title">Published News</div></div><div id="news-list" style="display:flex;flex-direction:column;gap:12px"></div></div></div><div class="tab-page" id="page-staff"><div id="staff-guard" style="display:none"><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-lock"></i></div><div class="card-title">Owner Only</div></div><p style="color:var(--dim);font-size:.95rem">Halaman ini hanya bisa diakses oleh <b style="color:var(--fire2)">Owner</b>.</p></div></div><div id="staff-content"><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-user-plus"></i></div><div class="card-title">Buat Akun Staff</div></div><div class="fgrid"><div class="field"><label>Username</label><input id="st-username" placeholder="manager01"></div><div class="field"><label>Password</label><input id="st-password" type="text" placeholder="password123"></div><div class="field"><label>Role</label> <select id="st-role"><option value="manager">Manager</option><option value="player">Player</option></select></div><div class="field"><label>Email (wajib untuk OTP)</label><input id="st-email" type="email" placeholder="manager@tcresport.gg"></div><div class="field" id="st-otp-field" style="display:none"><label>Kode Verifikasi (6 digit)</label><input id="st-otp" type="text" inputmode="numeric" maxlength="6" placeholder="123456"></div></div><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn3d" id="st-send-btn" onclick="sendStaffOTP()"><i class="fa-solid fa-paper-plane"></i> Kirim Kode Verifikasi</button> <button class="btn3d" id="st-create-btn" onclick="createStaff()" style="display:none"><i class="fa-solid fa-user-shield"></i> Verifikasi &amp; Buat Akun</button> <span id="st-status" style="color:var(--mut);font-size:12px"></span></div></div><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-users-gear"></i></div><div class="card-title">Daftar Akun Staff</div></div><div style="overflow-x:auto"><table class="dash-table"><thead><tr><th>Username</th><th>Email</th><th>Password</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="staff-body"></tbody></table></div></div></div></div></div><div class="toast-wrap" id="toast-wrap"></div><div id="tcrConfirm" class="tcr-modal-overlay"><div class="tcr-modal-box"><div class="tcr-modal-icon"><i class="fa-solid fa-trash-can"></i></div><h3 class="tcr-modal-title" id="tcrConfirmTitle">Konfirmasi Hapus</h3><p class="tcr-modal-text" id="tcrConfirmText">Apakah Anda yakin ingin menghapus data ini?</p><div class="tcr-modal-actions"><button class="tcr-btn-cancel" id="tcrConfirmCancel">Batal</button> <button class="tcr-btn-delete" id="tcrConfirmOk">Hapus</button></div></div></div><script>const firebaseConfig = {
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0303"><title>TCR ESPORT — Control Manager</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script><style>:root{--bg:#0a0303;--ink:#070202;--s1:#140606;--s2:#1c0909;--s3:#2a1010;--ln:rgba(230,25,46,.10);--ln2:rgba(230,25,46,.24);--tx:#fff5ee;--dim:#c2a89e;--mut:#8a6f68;--fire:#f5b915;--fire2:#ffd84d;--ice:#ff40555;--ok:#43f0a0;--warn:#ffb300;--err:#ff3d55;--pink:#ff7eb6;--head:'Chakra Petch',Inter,system-ui,sans-serif}*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}html{color-scheme:dark;scroll-behavior:smooth}body{min-height:100svh;color:var(--tx);font-size:14px;line-height:1.45;overflow-x:hidden;padding-bottom:calc(96px + env(safe-area-inset-bottom));background:radial-gradient(40rem 24rem at 100% -5%,rgba(245,185,21,.12),transparent 60%),var(--bg);background-attachment:fixed}button{font:inherit;color:inherit;cursor:pointer;border:0;background:0 0}input,select,textarea{font-family:inherit}.topbar{position:sticky;top:0;z-index:300;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));background:rgba(10,3,3,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln2)}.topbar:after{content:"";position:absolute;left:0;bottom:-1px;width:140px;height:2px;background:var(--fire)}.tb-left,.tb-right{display:flex;align-items:center;gap:10px;min-width:0}.tb-logo{width:38px;height:38px;overflow:hidden;flex:none;background:var(--s2);border:1px solid var(--fire);border-radius:8px}.tb-logo img{width:100%;height:100%;object-fit:cover;display:block}.tb-brand{font:700 15px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;font-style:italic}.tb-brand span{color:var(--fire)}.tb-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;background:var(--s1);border:1px solid var(--ln2);font:600 11.5px var(--head);white-space:nowrap;border-radius:6px}.tb-pill i{color:var(--fire)}.tb-pill.manager{background:linear-gradient(135deg,var(--fire),#c98f06);color:#1a0602;border-color:var(--fire2)}.tb-pill.manager i{color:#1a0602}.tb-avatar{width:36px;height:36px;background:var(--fire);color:#1a0602;font-weight:800;display:grid;place-items:center;flex:none;border-radius:8px;overflow:hidden}.avatar-menu{position:fixed;top:60px;right:14px;z-index:400;display:none;min-width:210px;padding:6px;background:var(--s2);border:1px solid var(--ln2);border-top:2px solid var(--fire);box-shadow:0 24px 60px rgba(0,0,0,.6);border-radius:8px}.avatar-menu.active{display:block}.avatar-menu>div{padding:8px 12px;font-size:12px;color:var(--mut)}.avatar-menu button{width:100%;display:flex;gap:10px;align-items:center;padding:10px 12px;font-size:13px;font-weight:600;text-align:left;border-radius:6px}.avatar-menu button:hover{background:var(--s3)}.avatar-menu .danger{color:var(--err)}.shell{width:min(100%,1180px);margin:0 auto;padding:18px 14px}.tab-page{display:none}.tab-page.active{display:block;animation:fadeIn .25s ease}@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.nav{position:fixed;z-index:250;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));display:flex;padding:0 0 env(safe-area-inset-bottom);background:rgba(10,3,3,.96);border:1px solid var(--ln2);border-top:2px solid var(--fire);border-radius:8px;box-shadow:0 -12px 30px rgba(0,0,0,.45)}.nav-btn{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 4px 9px;font:600 9.5px var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);transition:.2s;border-radius:6px}.nav-btn i{font-size:17px}.nav-btn:hover{color:var(--tx)}.nav-btn.active{color:var(--fire)}.nav-btn.active:before{content:"";position:absolute;top:0;left:20%;right:20%;height:3px;background:var(--fire);border-radius:2px}.card{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 40%),var(--s1);border:1px solid var(--ln2);border-left:3px solid var(--fire);padding:20px;margin-bottom:16px;border-radius:6px}.card-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--ln)}.card-ic{width:34px;height:34px;display:grid;place-items:center;background:rgba(245,185,21,.16);color:var(--fire2);font-size:14px;flex:none;border-radius:8px;border:1px solid var(--fire)}.card-title{font:700 15px/1.1 var(--head);letter-spacing:.1em;text-transform:uppercase}.mgr-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:16px;padding:clamp(16px,2.4vw,26px);border:1px solid var(--ln2);border-left:4px solid var(--fire);background:linear-gradient(100deg,rgba(245,185,21,.2),transparent 60%),var(--s1);border-radius:6px}.mh-k{font:600 11px var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--fire)}.mh-t{margin-top:6px;font:700 clamp(20px,3vw,30px)/1.1 var(--head);text-transform:uppercase;font-style:italic}.mh-t b{color:var(--ice)}.mh-stats{display:flex;gap:clamp(14px,3vw,34px);flex-wrap:wrap}.mh-s{display:flex;flex-direction:column}.mh-s span{font:700 clamp(20px,3vw,30px)/1 var(--head);color:var(--fire2)}.mh-s i{margin-top:5px;font:600 10.5px var(--head);font-style:normal;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}.dash-table{width:100%;border-collapse:collapse;font-size:.88rem}.dash-table th{text-align:left;color:var(--mut);font-size:.7rem;letter-spacing:1.2px;text-transform:uppercase;padding:10px;border-bottom:1px solid var(--ln2);font-family:var(--head);font-weight:700}.dash-table td{padding:12px 10px;border-bottom:1px solid var(--ln);font-size:.92rem;vertical-align:middle}.dash-table tr:hover td{background:rgba(245,185,21,.06)}.pill{display:inline-block;padding:4px 10px;border-radius:6px;font-size:.68rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;font-family:var(--head)}.pill.active{background:rgba(67,240,160,.15);color:var(--ok);border:1px solid rgba(67,240,160,.4)}.pill.captain{background:rgba(245,185,21,.18);color:var(--fire2);border:1px solid var(--fire)}.pill.player{background:rgba(67,240,160,.15);color:var(--ok);border:1px solid rgba(67,240,160,.4)}.pill.upcoming{background:rgba(255,64,85,.15);color:var(--ice);border:1px solid var(--ice)}.pill.win{background:rgba(67,240,160,.15);color:var(--ok);border:1px solid rgba(67,240,160,.4)}.pill.lose{background:rgba(138,111,104,.15);color:var(--mut);border:1px solid var(--mut)}.pill.pending{background:rgba(255,179,0,.15);color:var(--warn);border:1px solid var(--warn)}.pill.banned{background:rgba(255,61,85,.15);color:var(--err);border:1px solid var(--err)}.pill.open{background:rgba(67,240,160,.15);color:var(--ok);border:1px solid rgba(67,240,160,.4)}.pill.closed{background:rgba(138,111,104,.15);color:var(--mut);border:1px solid var(--mut)}.pill.male{background:rgba(67,240,160,.15);color:var(--ok);border:1px solid rgba(67,240,160,.4)}.pill.female{background:rgba(255,126,182,.18);color:var(--pink);border:1px solid var(--pink)}.pill.core{background:rgba(245,185,21,.18);color:var(--fire2);border:1px solid var(--fire)}.pill.reserve{background:rgba(255,126,182,.18);color:var(--pink);border:1px solid var(--pink)}.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font:600 10.5px var(--head);text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}.field input,.field select,.field textarea{background:var(--ink);border:1px solid var(--ln2);border-bottom:2px solid var(--ln2);color:var(--tx);border-radius:6px;padding:10px 12px;font-size:13.5px;outline:0;width:100%}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--fire)}.btn3d{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 22px;border-radius:8px;background:var(--fire);color:#1a0602;font:700 13px var(--head);text-transform:uppercase;letter-spacing:.1em;box-shadow:0 6px 0 #a37a00,0 14px 22px rgba(0,0,0,.55);cursor:pointer}.btn3d:active{transform:translateY(5px);box-shadow:0 1px 0 #a37a00}.btn3d.ghost{background:var(--s2);color:var(--tx);box-shadow:0 6px 0 #050403}.btn3d.sm{height:34px;padding:0 14px;font-size:11.5px}.btn3d.danger{background:var(--err);color:#fff;box-shadow:0 6px 0 #7a0a10}.btn3d.ok{background:var(--ok);color:#03210f;box-shadow:0 6px 0 #0b6b3a}.btn3d:disabled{opacity:.5;cursor:not-allowed;box-shadow:0 3px 0 #6a5000}.toast-wrap{position:fixed;top:68px;right:14px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}.toast{padding:12px 16px;background:var(--s2);border:1px solid var(--ln2);border-left:4px solid var(--fire);font-size:13px;font-weight:600;min-width:220px;max-width:320px;box-shadow:0 14px 34px rgba(0,0,0,.45);border-radius:6px;pointer-events:auto}.toast.success{border-left-color:var(--ok)}.toast.error{border-left-color:var(--err)}.tcr-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(5px);z-index:99999;align-items:center;justify-content:center;padding:20px}.tcr-modal-overlay.active{display:flex}.tcr-modal-box{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 40%),#140606;border:1px solid var(--fire);border-radius:14px;padding:28px 24px;width:360px;max-width:100%;text-align:center;box-shadow:0 0 40px rgba(245,185,21,.25),0 20px 60px rgba(0,0,0,.7);animation:tcrModalIn .22s ease}@keyframes tcrModalIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}.tcr-modal-icon{width:58px;height:58px;margin:0 auto 14px;display:grid;place-items:center;background:rgba(255,61,85,.14);border:1px solid rgba(255,61,85,.45);border-radius:50%;color:var(--err);font-size:22px}.tcr-modal-title{color:var(--fire2);font:700 18px/1.2 var(--head);margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em}.tcr-modal-text{color:var(--dim);font-size:13px;margin:0 0 22px;line-height:1.5}.tcr-modal-actions{display:flex;gap:12px;justify-content:center}.tcr-btn-cancel{flex:1;padding:11px 0;background:var(--s2);color:var(--tx);border:1px solid var(--ln2);border-radius:10px;cursor:pointer;font:700 12px var(--head);text-transform:uppercase;letter-spacing:.08em;transition:.2s}.tcr-btn-cancel:hover{background:var(--s3);border-color:var(--dim)}.tcr-btn-delete{flex:1;padding:11px 0;background:linear-gradient(135deg,#ff3d55,#c9182f);color:#fff;border:none;border-radius:10px;cursor:pointer;font:700 12px var(--head);text-transform:uppercase;letter-spacing:.08em;transition:.2s;box-shadow:0 4px 0 #7a0a10}.tcr-btn-delete:hover{filter:brightness(1.1)}.tcr-btn-delete:active{transform:translateY(3px);box-shadow:0 1px 0 #7a0a10}.photo-preview{width:64px;height:64px;border-radius:8px;object-fit:cover;border:1px solid var(--ln2);background:var(--ink);display:none}.photo-preview.show{display:block}.step-box{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 45%),var(--s1);border:1px solid var(--ln2);border-left:3px solid var(--fire);border-radius:8px;padding:16px;margin-top:14px}.step-box.hidden{display:none}.step-title{font:700 11px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--fire);margin-bottom:10px;display:flex;align-items:center;gap:8px}.step-title .num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--fire);color:#1a0602;font-size:10px;font-weight:800}.tf-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:8px;background:var(--s1);border:1px solid var(--ln2);font:700 11px var(--head);text-transform:uppercase;letter-spacing:.08em;color:var(--dim);transition:.2s}.tf-btn:hover{color:var(--tx);border-color:var(--fire)}.tf-btn.active{background:var(--fire);color:#1a0602;border-color:var(--fire2);box-shadow:0 0 14px rgba(245,185,21,.35)}.tf-btn.active.ladies{background:var(--pink);border-color:var(--pink);box-shadow:0 0 14px rgba(255,126,182,.4)}.tf-btn.active.subteam{background:var(--ice);color:#fff;border-color:#ff8090;box-shadow:0 0 14px rgba(255,64,85,.4)}.filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.quota-bar{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;font-family:var(--head);text-transform:uppercase;letter-spacing:.06em}.quota-item{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:6px;background:var(--ink);border:1px solid var(--ln2);color:var(--dim)}.quota-item b{color:var(--fire2)}.quota-item.full b{color:var(--err)}.captain-switch{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--ink);border:1px solid var(--ln2);border-radius:8px;cursor:pointer;user-select:none;transition:.2s}.captain-switch:hover{border-color:var(--fire)}.captain-switch input{display:none}.captain-switch .track{width:46px;height:26px;border-radius:99px;background:var(--s3);border:1px solid var(--ln2);position:relative;transition:.2s;flex:none}.captain-switch .track::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--mut);transition:.2s}.captain-switch input:checked+.track{background:rgba(245,185,21,.3);border-color:var(--fire)}.captain-switch input:checked+.track::after{left:22px;background:var(--fire2);box-shadow:0 0 10px var(--fire)}.captain-switch .lbl{font:700 11px var(--head);text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}.captain-switch input:checked~.lbl{color:var(--fire2)}@media(min-width:900px){body{padding:0 0 40px 0}.nav{left:0;right:0;top:61px;bottom:auto;width:auto;height:48px;padding:0 max(14px,calc((100vw - 1120px)/ 2));flex-direction:row;justify-content:flex-start;gap:4px;border:0;border-bottom:1px solid var(--ln2);border-radius:0;background:rgba(10,3,3,.96);backdrop-filter:blur(14px)}.nav-btn{flex:none;flex-direction:row;gap:9px;min-height:48px;padding:0 20px;font-size:12px}.nav-btn i{font-size:14px}.nav-btn.active:before{top:auto;bottom:0;left:0;right:0;width:auto;height:3px;border-radius:0}.shell{padding-top:78px;padding-left:14px;padding-right:14px}.topbar{padding-left:max(14px,calc((100vw - 1120px)/ 2));padding-right:max(14px,calc((100vw - 1120px)/ 2))}}@media(max-width:760px){.tb-brand{font-size:13px}.tb-pill:not(.manager){display:none}.shell{padding:14px 12px}.card{padding:16px}}</style></head><body><div class="topbar"><div class="tb-left"><div class="tb-logo"><img src="assets/emblem.png" alt="TCR"></div><div class="tb-brand">TCR<span> ESPORT</span></div><div class="tb-pill manager" id="role-badge"><i class="fa-solid fa-user-shield"></i><span>MANAGER</span></div></div><div class="tb-right"><div class="tb-pill"><i class="fa-solid fa-users"></i><span id="ov-users-count">0</span> accounts</div><button class="tb-avatar" id="tb-avatar" onclick="toggleAvatarMenu()">M</button></div></div><div class="avatar-menu" id="avatar-menu"><div id="avatar-uname">@manager</div><button onclick="location.href=&#34;dashboard.html&#34;"><i class="fa-solid fa-user"></i>Player Dashboard</button> <button onclick="location.href=&#34;index.html&#34;"><i class="fa-solid fa-house"></i>Beranda Publik</button> <button class="danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i>Logout</button></div><nav class="nav" id="main-nav"><button class="nav-btn active" data-tab="home" onclick="switchTab(&#34;home&#34;)"><i class="fa-solid fa-gauge-high"></i><span>Overview</span></button> <button class="nav-btn" data-tab="roster" onclick="switchTab(&#34;roster&#34;)"><i class="fa-solid fa-users"></i><span>Roster</span></button> <button class="nav-btn" data-tab="schedule" onclick="switchTab(&#34;schedule&#34;)"><i class="fa-solid fa-calendar"></i><span>Match</span></button> <button class="nav-btn" data-tab="divisions" onclick="switchTab(&#34;divisions&#34;)"><i class="fa-solid fa-gamepad"></i><span>Divisi</span></button> <button class="nav-btn" data-tab="recruit" onclick="switchTab(&#34;recruit&#34;)"><i class="fa-solid fa-user-plus"></i><span>Recruit</span></button> <button class="nav-btn" data-tab="news" onclick="switchTab(&#34;news&#34;)"><i class="fa-solid fa-newspaper"></i><span>News</span></button> <button class="nav-btn" data-tab="staff" id="nav-staff" onclick="switchTab(&#34;staff&#34;)"><i class="fa-solid fa-user-shield"></i><span>Staff</span></button></nav><div class="shell"><div class="tab-page active" id="page-home"><div class="mgr-hero"><div class="mh-main"><div class="mh-k">Control Manager</div><div class="mh-t">Halo, <b id="mgr-name">manager</b></div></div><div class="mh-stats"><div class="mh-s"><span id="ov-roster">0</span><i>Players</i></div><div class="mh-s"><span id="ov-matches">0</span><i>Matches</i></div><div class="mh-s"><span id="ov-winrate">0%</span><i>Win Rate</i></div><div class="mh-s"><span id="ov-rank">#4</span><i>Rank Clan</i></div><div class="mh-s"><span id="ov-news">0</span><i>News</i></div><div class="mh-s"><span id="ov-staff">0</span><i>Staff</i></div></div></div><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-clock-rotate-left"></i></div><div class="card-title">Recent Activity</div></div><div id="activity-log" style="display:flex;flex-direction:column;gap:10px;font-size:.88rem;color:var(--dim)"></div></div></div><div class="tab-page" id="page-roster"><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-user-plus"></i></div><div class="card-title" id="roster-form-title">Tambah Player</div></div><div class="fgrid"><div class="field"><label>Nama / IGN</label><input id="f-name" placeholder="ReaperAce"></div><div class="field"><label>Role</label> <select id="f-role"><option>Duelist</option><option>Rusher</option><option>Tanker</option><option>Support</option><option>Controller</option><option>Initiator</option><option>Sentinel / Analyst</option></select></div><div class="field"><label>Status Pemain</label> <select id="f-status"><option value="player">Player Biasa</option><option value="pending">Pending</option><option value="banned">Banned</option></select></div><div class="field"><label>Tim / Gender</label> <select id="f-gender"><option value="male">♂ Male / Laki-laki</option><option value="female">♀ Female / Ladies</option></select></div><div class="field"><label>Divisi / Game</label> <select id="f-division" onchange="syncRolesByDivision()"><option value="Core Runners">Core Runners</option><option value="Mobile Legends">Mobile Legends</option></select></div><div class="field"><label>Sub-Tim</label> <select id="f-teamgroup"><option value="Team 1">Team 1</option><option value="Team 2">Team 2</option><option value="Casual">Casual</option><option value="Academy">Academy</option></select></div><div class="field"><label>Peran Roster</label> <select id="f-rostertype"><option value="Core">Roster Inti (Maks 5)</option><option value="Reserve">Roster Cadangan (Maks 2)</option></select></div><div class="field"><label>Deskripsi Singkat</label><input id="f-desc" placeholder="Kapten dengan clutch factor 94%."></div></div><div style="margin-top:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><label class="captain-switch" style="flex:1;min-width:240px"><input type="checkbox" id="f-captain"> <span class="track"></span> <span class="lbl"><i class="fa-solid fa-crown" style="color:var(--fire2)"></i> Jadikan Kapten</span></label> <span style="color:var(--mut);font-size:11.5px;font-family:var(--head);text-transform:uppercase;letter-spacing:.06em"><i class="fa-solid fa-circle-info"></i> Kapten tidak mengubah deskripsi</span></div><div style="margin-top:14px;display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap"><div class="field" style="flex:1;min-width:220px"><label>Foto Player (upload, otomatis kompres)</label> <input id="f-photo" type="file" accept="image/*" onchange="previewPhoto(event)"></div><img id="photo-preview" class="photo-preview" alt="Preview"></div><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn3d" onclick="savePlayer()"><i class="fa-solid fa-floppy-disk"></i> <span id="save-btn-label">Simpan Player</span></button> <button class="btn3d ghost" onclick="resetPlayerForm()">Reset</button> <span id="edit-hint" style="align-self:center;color:var(--mut);font-size:12px"></span></div></div><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-users"></i></div><div class="card-title">Roster Management</div></div><div class="step-box" id="m-step-1"><div class="step-title"><span class="num">1</span> Pilih Divisi / Game</div><div class="filter-row" id="m-division-filter"><button class="tf-btn" data-division="Core Runners" onclick="selectMgrDivision(&#34;Core Runners&#34;)">Core Runners</button> <button class="tf-btn" data-division="Mobile Legends" onclick="selectMgrDivision(&#34;Mobile Legends&#34;)">Mobile Legends</button></div></div><div class="step-box hidden" id="m-step-2"><div class="step-title"><span class="num">2</span> Pilih Gender</div><div class="filter-row" id="m-gender-filter"><button class="tf-btn" data-gender="male" onclick="selectMgrGender(&#34;male&#34;)">Laki-laki</button> <button class="tf-btn ladies" data-gender="female" onclick="selectMgrGender(&#34;female&#34;)">Ladies</button></div></div><div class="step-box hidden" id="m-step-3"><div class="step-title"><span class="num">3</span> Pilih Sub-Tim</div><div class="filter-row" id="m-subteam-filter"><button class="tf-btn active" data-subteam="Team 1" onclick="selectMgrSubTeam(&#34;Team 1&#34;)">Team 1</button> <button class="tf-btn" data-subteam="Team 2" onclick="selectMgrSubTeam(&#34;Team 2&#34;)">Team 2</button> <button class="tf-btn" data-subteam="Casual" onclick="selectMgrSubTeam(&#34;Casual&#34;)">Casual</button> <button class="tf-btn" data-subteam="Academy" onclick="selectMgrSubTeam(&#34;Academy&#34;)">Academy</button></div><div class="quota-bar" id="quota-bar"></div></div><div style="overflow-x:auto;margin-top:16px"><table class="dash-table"><thead><tr><th>Foto</th><th>Player</th><th>Role</th><th>Divisi</th><th>Sub-Tim</th><th>Peran</th><th>Gender</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="roster-body"></tbody></table></div></div></div><div class="tab-page" id="page-schedule"><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-calendar-plus"></i></div><div class="card-title" id="match-form-title">Tambah Match</div></div><div class="fgrid"><div class="field"><label>Tanggal</label><input id="s-date" type="date"></div><div class="field"><label>Jam Main</label><input id="s-time" type="time" step="60"></div><div class="field"><label>Lawan</label><input id="s-opp" placeholder="Iron Vanguard"></div><div class="field"><label>Turnamen</label><input id="s-tour" placeholder="CoreRunner Semi-Pro League"></div><div class="field"><label>Status</label> <select id="s-status"><option value="upcoming">Upcoming</option><option value="win">Win</option><option value="lose">Lose</option></select></div></div><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn3d" onclick="saveMatch()"><i class="fa-solid fa-floppy-disk"></i> <span id="match-btn-label">Tambah Match</span></button> <button class="btn3d ghost" onclick="resetMatchForm()">Reset</button> <span id="match-edit-hint" style="align-self:center;color:var(--mut);font-size:12px"></span></div></div><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-calculator"></i></div><div class="card-title">Kalkulator Win Rate &amp; Rank</div></div><div class="fgrid"><div class="field"><label>Rank Clan</label><input id="k-rank" placeholder="#4"></div><div class="field"><label>Win (menang)</label><input id="k-win" type="number" min="0" placeholder="0"></div><div class="field"><label>Lose (kalah)</label><input id="k-lose" type="number" min="0" placeholder="0"></div></div><div style="margin-top:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="btn3d" onclick="applyRankAndCalc()"><i class="fa-solid fa-floppy-disk"></i> Simpan Rank &amp; Win Rate</button> <button class="btn3d ghost" onclick="calcWinrate()"><i class="fa-solid fa-equals"></i> Hitung</button> <span id="k-result" style="color:var(--fire2);font:700 14px var(--head)">Win Rate: —</span></div></div><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-chart-line"></i></div><div class="card-title">Match Schedule</div></div><div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px;font-size:13px;color:var(--dim)"><span>Menang: <b id="sc-win" style="color:var(--ok)">0</b></span> <span>Kalah: <b id="sc-lose" style="color:var(--err)">0</b></span> <span>Win Rate: <b id="sc-winrate" style="color:var(--fire2)">0%</b></span></div><div style="overflow-x:auto"><table class="dash-table"><thead><tr><th>Tanggal</th><th>Jam</th><th>Lawan</th><th>Turnamen</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="schedule-body"></tbody></table></div></div></div><div class="tab-page" id="page-divisions"><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-gamepad"></i></div><div class="card-title" id="div-form-title">Tambah Divisi</div></div><div class="fgrid"><div class="field"><label>Game</label><input id="d-game" placeholder="CoreRunner"></div><div class="field"><label>Rank / Tier</label><input id="d-rank" placeholder="Semi-Pro League"></div><div class="field"><label>Deskripsi</label><input id="d-desc" placeholder="Divisi utama TCR ESPORT."></div><div class="field"><label>Members</label><input id="d-members" type="number" placeholder="5"></div></div><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn3d" onclick="saveDivision()"><i class="fa-solid fa-floppy-disk"></i> <span id="div-btn-label">Tambah Divisi</span></button> <button class="btn3d ghost" onclick="resetDivisionForm()">Reset</button> <span id="div-edit-hint" style="align-self:center;color:var(--mut);font-size:12px"></span></div></div><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-layer-group"></i></div><div class="card-title">Divisions</div></div><div style="overflow-x:auto"><table class="dash-table"><thead><tr><th>Game</th><th>Rank</th><th>Desc</th><th>Members</th><th>Aksi</th></tr></thead><tbody id="division-body"></tbody></table></div></div></div><div class="tab-page" id="page-recruit"><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-user-plus"></i></div><div class="card-title" id="rec-form-title">Tambah Recruitment</div></div><div class="fgrid"><div class="field"><label>Posisi</label><input id="r-title" placeholder="Entry Fragger"></div><div class="field"><label>Role / Divisi</label><input id="r-role" placeholder="CoreRunner · Duelist"></div><div class="field"><label>Status</label> <select id="r-status"><option value="open">Open</option><option value="closed">Closed</option></select></div></div><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn3d" onclick="saveRecruit()"><i class="fa-solid fa-floppy-disk"></i> <span id="rec-btn-label">Tambah Recruitment</span></button> <button class="btn3d ghost" onclick="resetRecruitForm()">Reset</button> <span id="rec-edit-hint" style="align-self:center;color:var(--mut);font-size:12px"></span></div></div><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-bullhorn"></i></div><div class="card-title">Open Recruitment</div></div><div style="overflow-x:auto"><table class="dash-table"><thead><tr><th>Title</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="recruit-body"></tbody></table></div></div></div><div class="tab-page" id="page-news"><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-pen-to-square"></i></div><div class="card-title" id="news-form-title">Publish News</div></div><div class="fgrid"><div class="field"><label>Kategori</label> <select id="n-cat"><option>Rekrutmen</option><option>Turnamen</option><option>Sponsor</option><option>Pengumuman</option><option>Umum</option></select></div><div class="field"><label>Judul</label><input id="n-title" placeholder="Phantom Resmi Bergabung"></div></div><div class="field" style="margin-top:12px"><label>Isi</label><textarea id="n-body" placeholder="Tulis isi berita..."></textarea></div><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn3d" onclick="saveNews()"><i class="fa-solid fa-paper-plane"></i> <span id="news-btn-label">Publish</span></button> <button class="btn3d ghost" onclick="resetNewsForm()">Reset</button> <span id="news-edit-hint" style="align-self:center;color:var(--mut);font-size:12px"></span></div></div><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-newspaper"></i></div><div class="card-title">Published News</div></div><div id="news-list" style="display:flex;flex-direction:column;gap:12px"></div></div></div><div class="tab-page" id="page-staff"><div id="staff-guard" style="display:none"><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-lock"></i></div><div class="card-title">Owner Only</div></div><p style="color:var(--dim);font-size:.95rem">Halaman ini hanya bisa diakses oleh <b style="color:var(--fire2)">Owner</b>.</p></div></div><div id="staff-content"><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-user-plus"></i></div><div class="card-title">Buat Akun Staff</div></div><div class="fgrid"><div class="field"><label>Username</label><input id="st-username" placeholder="manager01"></div><div class="field"><label>Password</label><input id="st-password" type="text" placeholder="password123"></div><div class="field"><label>Role</label> <select id="st-role"><option value="manager">Manager</option><option value="player">Player</option></select></div><div class="field"><label>Email (wajib untuk OTP)</label><input id="st-email" type="email" placeholder="manager@tcresport.gg"></div><div class="field" id="st-otp-field" style="display:none"><label>Kode Verifikasi (6 digit)</label><input id="st-otp" type="text" inputmode="numeric" maxlength="6" placeholder="123456"></div></div><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn3d" id="st-send-btn" onclick="sendStaffOTP()"><i class="fa-solid fa-paper-plane"></i> Kirim Kode Verifikasi</button> <button class="btn3d" id="st-create-btn" onclick="createStaff()" style="display:none"><i class="fa-solid fa-user-shield"></i> Verifikasi &amp; Buat Akun</button> <span id="st-status" style="color:var(--mut);font-size:12px"></span></div></div><div class="card"><div class="card-head"><div class="card-ic"><i class="fa-solid fa-users-gear"></i></div><div class="card-title">Daftar Akun Staff</div></div><div style="overflow-x:auto"><table class="dash-table"><thead><tr><th>Username</th><th>Email</th><th>Password</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="staff-body"></tbody></table></div></div></div></div></div><div class="toast-wrap" id="toast-wrap"></div><div id="tcrConfirm" class="tcr-modal-overlay"><div class="tcr-modal-box"><div class="tcr-modal-icon"><i class="fa-solid fa-trash-can"></i></div><h3 class="tcr-modal-title" id="tcrConfirmTitle">Konfirmasi Hapus</h3><p class="tcr-modal-text" id="tcrConfirmText">Apakah Anda yakin ingin menghapus data ini?</p><div class="tcr-modal-actions"><button class="tcr-btn-cancel" id="tcrConfirmCancel">Batal</button> <button class="tcr-btn-delete" id="tcrConfirmOk">Hapus</button></div></div></div><script>const firebaseConfig = {
   apiKey: "AIzaSyCLFtPjVtT3BTck64nGoWtRY8URKC1C4uA",
   authDomain: "tcr-esport.firebaseapp.com",
   projectId: "tcr-esport",
@@ -30,6 +30,63 @@ else { roleBadge.innerHTML = `<i class="fa-solid fa-user-shield"></i><span>MANAG
 
 if(role !== "owner"){ document.getElementById("nav-staff").style.display = "none"; }
 
+const ROLES_BY_DIVISION = {
+  "Core Runners": ["Duelist", "Rusher", "Tanker", "Support", "Controller", "Initiator", "Sentinel / Analyst"],
+  "Mobile Legends": ["Midlaner", "Goldlaner", "Jungler", "Roamer", "EXP Laner"]
+};
+
+function syncRolesByDivision(){
+  const div = document.getElementById("f-division").value;
+  const roleSel = document.getElementById("f-role");
+  const roles = ROLES_BY_DIVISION[div] || ROLES_BY_DIVISION["Core Runners"];
+  roleSel.innerHTML = roles.map(r => `<option>${r}</option>`).join("");
+}
+
+function toast(msg, type="info"){
+  const wrap = document.getElementById("toast-wrap");
+  if(!wrap) return;
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(()=>{ el.style.opacity="0"; el.style.transition="opacity .3s"; setTimeout(()=>el.remove(),300); }, 2600);
+}
+
+function toggleAvatarMenu(){
+  const m = document.getElementById("avatar-menu");
+  if(m) m.classList.toggle("active");
+}
+document.addEventListener("click", (e)=>{
+  const m = document.getElementById("avatar-menu");
+  const btn = document.getElementById("tb-avatar");
+  if(!m || !btn) return;
+  if(!m.contains(e.target) && !btn.contains(e.target)) m.classList.remove("active");
+});
+
+function logout(){
+  localStorage.removeItem("tcr_session");
+  localStorage.removeItem("tcr_role");
+  location.href = "login.html";
+}
+
+function switchTab(tab){
+  document.querySelectorAll(".tab-page").forEach(p=>p.classList.remove("active"));
+  const page = document.getElementById("page-"+tab);
+  if(page) page.classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b=>{
+    b.classList.toggle("active", b.dataset.tab === tab);
+  });
+  if(tab === "staff" && role !== "owner"){
+    document.getElementById("staff-guard").style.display = "block";
+    document.getElementById("staff-content").style.display = "none";
+  } else {
+    const g = document.getElementById("staff-guard");
+    const c = document.getElementById("staff-content");
+    if(g) g.style.display = "none";
+    if(c) c.style.display = "block";
+  }
+}
+
 function askConfirm(message, title = "Konfirmasi Hapus") {
   return new Promise(resolve => {
     const overlay = document.getElementById("tcrConfirm");
@@ -56,23 +113,6 @@ function askConfirm(message, title = "Konfirmasi Hapus") {
   });
 }
 
-let editingRosterId = null;
-let selectedPhotoFile = null;
-
-function previewPhoto(ev){
-  const file = ev.target.files && ev.target.files[0];
-  selectedPhotoFile = file || null;
-  const img = document.getElementById("photo-preview");
-  if(file){
-    const url = URL.createObjectURL(file);
-    img.src = url;
-    img.classList.add("show");
-  } else {
-    img.src = "";
-    img.classList.remove("show");
-  }
-}
-
 function compressToBase64(file, maxWidth = 480, quality = 0.78){
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -95,30 +135,193 @@ function compressToBase64(file, maxWidth = 480, quality = 0.78){
   });
 }
 
+let rosterCache = [];
+let mgrRosterState = { division: null, gender: null, subTeam: "Team 1" };
+
+function normalizeDivision(val){
+  if(!val) return "Core Runners";
+  const v = String(val).toLowerCase();
+  if(v.includes("mobile") || v.includes("mlbb") || v.includes("ml")) return "Mobile Legends";
+  if(v.includes("core")) return "Core Runners";
+  return val;
+}
+function normalizeSubTeam(val){
+  if(!val) return "Team 1";
+  const v = String(val).toLowerCase();
+  if(v.includes("team 1") || v.includes("team1") || v === "main") return "Team 1";
+  if(v.includes("team 2") || v.includes("team2")) return "Team 2";
+  if(v.includes("casual")) return "Casual";
+  if(v.includes("academy") || v.includes("acad")) return "Academy";
+  return val;
+}
+
+function isCaptainPlayer(p){
+  if(!p) return false;
+  if(typeof p.isCaptain === "boolean") return p.isCaptain;
+  if(p.captain === true) return true;
+  const s = String(p.status || "").toLowerCase().trim();
+  if(s === "captain" || s === "kapten") return true;
+  return false;
+}
+
+function getDisplayStatus(p){
+  const raw = String(p.status || "player").toLowerCase();
+  if(isCaptainPlayer(p)) return "captain";
+  if(raw === "pending") return "pending";
+  if(raw === "banned") return "banned";
+  return "player";
+}
+
+function showMgrSteps(){
+  document.getElementById("m-step-2").classList.toggle("hidden", !mgrRosterState.division);
+  document.getElementById("m-step-3").classList.toggle("hidden", !(mgrRosterState.division && mgrRosterState.gender));
+}
+
+function updateQuotaBar(filtered){
+  const bar = document.getElementById("quota-bar");
+  if(!bar) return;
+  if(!mgrRosterState.division || !mgrRosterState.gender){ bar.innerHTML = ""; return; }
+  const coreCount = filtered.filter(p => (p.rosterType || "Core") === "Core").length;
+  const reserveCount = filtered.filter(p => (p.rosterType || "Core") === "Reserve").length;
+  bar.innerHTML = `
+    <div class="quota-item ${coreCount >= 5 ? 'full' : ''}">
+      <i class="fa-solid fa-star" style="color:var(--fire)"></i> Roster Inti: <b>${coreCount}/5</b>
+    </div>
+    <div class="quota-item ${reserveCount >= 2 ? 'full' : ''}">
+      <i class="fa-solid fa-shield-halved" style="color:var(--pink)"></i> Roster Cadangan: <b>${reserveCount}/2</b>
+    </div>
+  `;
+}
+
+function renderMgrRoster(){
+  const tbody = document.getElementById("roster-body");
+  const bar = document.getElementById("quota-bar");
+  if (!mgrRosterState.division || !mgrRosterState.gender){
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--mut);padding:20px">Pilih Divisi &amp; Gender terlebih dahulu.</td></tr>';
+    if(bar) bar.innerHTML = "";
+    return;
+  }
+
+  const filtered = rosterCache.filter(p => {
+    const g = (p.gender || "male").toLowerCase();
+    const div = normalizeDivision(p.division);
+    const sub = normalizeSubTeam(p.teamGroup || p.subTeam);
+    return div === mgrRosterState.division && g === mgrRosterState.gender && sub === mgrRosterState.subTeam;
+  });
+
+  filtered.sort((a, b) => {
+    const rank = (p) => {
+      if (isCaptainPlayer(p)) return 0;
+      if ((p.rosterType || "Core") === "Core") return 1;
+      return 2;
+    };
+    return rank(a) - rank(b);
+  });
+
+  updateQuotaBar(filtered);
+
+  if (!filtered.length){
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--mut);padding:20px">Belum ada player untuk filter ini.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(p=>{
+    const gender = p.gender === "female" ? "female" : "male";
+    const division = normalizeDivision(p.division);
+    const subTeam = normalizeSubTeam(p.teamGroup || p.subTeam);
+    const rosterType = (p.rosterType === "Reserve") ? "Reserve" : "Core";
+    const photoSrc = p.photoData || p.photoURL;
+    const captain = isCaptainPlayer(p);
+    const statusShow = getDisplayStatus(p);
+    const statusLabel = statusShow === "captain" ? "Kapten"
+      : statusShow === "pending" ? "Pending"
+      : statusShow === "banned" ? "Banned" : "Player";
+    const photo = photoSrc
+      ? `<img src="${photoSrc}" alt="foto" style="width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--ln2)">`
+      : `<div style="width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:var(--ink);border:1px solid var(--ln2);color:var(--mut);font-size:16px"><i class="fa-solid fa-user"></i></div>`;
+    return `
+    <tr>
+      <td>${photo}</td>
+      <td>
+        <strong>${p.name}</strong>
+        ${captain ? '<span class="pill captain" style="margin-left:6px"><i class="fa-solid fa-crown"></i> Kapten</span>' : ''}
+      </td>
+      <td>${p.role}</td>
+      <td><span class="pill active">${division}</span></td>
+      <td><span class="pill captain">${subTeam}</span></td>
+      <td><span class="pill ${rosterType === "Reserve" ? "reserve" : "core"}">${rosterType === "Reserve" ? "Cadangan" : "Inti"}</span></td>
+      <td><span class="pill ${gender}">${gender==="female"?"♀ Female":"♂ Male"}</span></td>
+      <td><span class="pill ${statusShow}">${statusLabel}</span></td>
+      <td style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn3d sm ghost" onclick="editRoster('${p.id}')"><i class="fa-solid fa-pen"></i></button>
+        <button class="btn3d sm danger" onclick="deleteRoster('${p.id}')"><i class="fa-solid fa-trash"></i></button>
+      </td>
+    </tr>
+    `;
+  }).join("");
+}
+
+function selectMgrDivision(div){
+  mgrRosterState.division = div;
+  mgrRosterState.gender = null;
+  mgrRosterState.subTeam = "Team 1";
+  document.querySelectorAll("#m-division-filter .tf-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.division === div);
+  });
+  document.querySelectorAll("#m-gender-filter .tf-btn").forEach(btn => btn.classList.remove("active"));
+  document.querySelectorAll("#m-subteam-filter .tf-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.subteam === "Team 1");
+  });
+  showMgrSteps();
+  renderMgrRoster();
+}
+
+function selectMgrGender(gender){
+  if (!mgrRosterState.division) return;
+  mgrRosterState.gender = gender;
+  mgrRosterState.subTeam = "Team 1";
+  document.querySelectorAll("#m-gender-filter .tf-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.gender === gender);
+  });
+  document.querySelectorAll("#m-subteam-filter .tf-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.subteam === "Team 1");
+  });
+  showMgrSteps();
+  renderMgrRoster();
+}
+
+function selectMgrSubTeam(sub){
+  if (!mgrRosterState.division || !mgrRosterState.gender) return;
+  mgrRosterState.subTeam = sub;
+  document.querySelectorAll("#m-subteam-filter .tf-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.subteam === sub);
+  });
+  renderMgrRoster();
+}
+
+let editingRosterId = null;
+let selectedPhotoFile = null;
+
+function previewPhoto(ev){
+  const file = ev.target.files && ev.target.files[0];
+  selectedPhotoFile = file || null;
+  const img = document.getElementById("photo-preview");
+  if(file){
+    const url = URL.createObjectURL(file);
+    img.src = url;
+    img.classList.add("show");
+  } else {
+    img.src = "";
+    img.classList.remove("show");
+  }
+}
+
 function bindRoster(){
   db.collection("roster").onSnapshot(snap => {
     const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
-    document.getElementById("roster-body").innerHTML = list.map(p=>{
-      const gender = p.gender === "female" ? "female" : "male";
-      const photoSrc = p.photoData || p.photoURL;
-      const photo = photoSrc
-        ? `<img src="${photoSrc}" alt="foto" style="width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--ln2)">`
-        : `<div style="width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:var(--ink);border:1px solid var(--ln2);color:var(--mut);font-size:16px"><i class="fa-solid fa-user"></i></div>`;
-      return `
-      <tr>
-        <td>${photo}</td>
-        <td><strong>${p.name}</strong></td>
-        <td>${p.role}</td>
-        <td><span class="pill ${gender}">${gender==="female"?"♀ Female":"♂ Male"}</span></td>
-        <td><span class="pill ${p.status}">${p.status}</span></td>
-        <td style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="btn3d sm ghost" onclick="editRoster('${p.id}')"><i class="fa-solid fa-pen"></i></button>
-          <button class="btn3d sm danger" onclick="deleteRoster('${p.id}')"><i class="fa-solid fa-trash"></i></button>
-        </td>
-      </tr>
-      `;
-    }).join("") || '<tr><td colspan="6" style="text-align:center;color:var(--mut);padding:20px">Belum ada player.</td></tr>';
+    rosterCache = list;
     document.getElementById("ov-roster").textContent = list.length;
+    renderMgrRoster();
   });
 }
 
@@ -126,11 +329,56 @@ async function savePlayer(){
   const name=document.getElementById("f-name").value.trim();
   if(!name){ toast("Nama wajib diisi","error"); return; }
 
+  const division = document.getElementById("f-division").value;
+  const gender = document.getElementById("f-gender").value;
+  const teamGroup = document.getElementById("f-teamgroup").value;
+  const rosterType = document.getElementById("f-rostertype").value;
+  const isCaptain = document.getElementById("f-captain").checked;
+
+  const sameGroup = rosterCache.filter(p => {
+    if (editingRosterId && p.id === editingRosterId) return false;
+    const g = (p.gender || "male").toLowerCase();
+    const d = normalizeDivision(p.division);
+    const sub = normalizeSubTeam(p.teamGroup || p.subTeam);
+    const rt = (p.rosterType === "Reserve") ? "Reserve" : "Core";
+    return d === division && g === gender && sub === teamGroup && rt === rosterType;
+  });
+
+  const limit = rosterType === "Reserve" ? 2 : 5;
+  if (sameGroup.length >= limit){
+    toast(`Kuota ${rosterType === "Reserve" ? "Roster Cadangan" : "Roster Inti"} penuh (${limit}) untuk grup ini!`, "error");
+    return;
+  }
+
+  if (isCaptain){
+    const existingCaptain = rosterCache.filter(p => {
+      if (editingRosterId && p.id === editingRosterId) return false;
+      const g = (p.gender || "male").toLowerCase();
+      const d = normalizeDivision(p.division);
+      const sub = normalizeSubTeam(p.teamGroup || p.subTeam);
+      return d === division && g === gender && sub === teamGroup && isCaptainPlayer(p);
+    });
+    if (existingCaptain.length > 0){
+      const yakin = await askConfirm(
+        `Sudah ada kapten (${existingCaptain[0].name}) di grup ini. Ganti kapten?`,
+        "Ganti Kapten"
+      );
+      if (!yakin) return;
+      for (const cap of existingCaptain){
+        await db.collection("roster").doc(cap.id).update({ isCaptain: false, status: "player" });
+      }
+    }
+  }
+
   const data = {
     name,
     role: document.getElementById("f-role").value,
     status: document.getElementById("f-status").value,
-    gender: document.getElementById("f-gender").value,
+    gender,
+    division,
+    teamGroup,
+    rosterType,
+    isCaptain,
     desc: document.getElementById("f-desc").value.trim()
   };
 
@@ -160,9 +408,17 @@ function editRoster(id){
     const p = snap.data();
     editingRosterId = id;
     document.getElementById("f-name").value   = p.name || "";
+    document.getElementById("f-division").value = normalizeDivision(p.division);
+    syncRolesByDivision();
     document.getElementById("f-role").value   = p.role || "Duelist";
-    document.getElementById("f-status").value = p.status || "active";
+    const st = (p.status || "player").toLowerCase();
+    document.getElementById("f-status").value =
+      st === "pending" ? "pending" :
+      st === "banned" ? "banned" : "player";
     document.getElementById("f-gender").value = p.gender || "male";
+    document.getElementById("f-teamgroup").value = normalizeSubTeam(p.teamGroup || p.subTeam);
+    document.getElementById("f-rostertype").value = p.rosterType === "Reserve" ? "Reserve" : "Core";
+    document.getElementById("f-captain").checked = isCaptainPlayer(p);
     document.getElementById("f-desc").value   = p.desc || "";
     document.getElementById("roster-form-title").textContent = "Edit Player";
     document.getElementById("save-btn-label").textContent = "Update Player";
@@ -187,6 +443,12 @@ function resetPlayerForm(){
   document.getElementById("f-name").value="";
   document.getElementById("f-desc").value="";
   document.getElementById("f-gender").value="male";
+  document.getElementById("f-division").value="Core Runners";
+  syncRolesByDivision();
+  document.getElementById("f-status").value="player";
+  document.getElementById("f-teamgroup").value="Team 1";
+  document.getElementById("f-rostertype").value="Core";
+  document.getElementById("f-captain").checked=false;
   document.getElementById("f-photo").value="";
   const img = document.getElementById("photo-preview");
   img.src=""; img.classList.remove("show");
@@ -201,6 +463,7 @@ async function deleteRoster(id){
 }
 
 let scheduleCache = [];
+let editingMatchId = null;
 
 function bindSchedule(){
   db.collection("schedule").onSnapshot(snap => {
@@ -219,6 +482,7 @@ function bindSchedule(){
             <option value="win" ${m.status==="win"?"selected":""}>Win</option>
             <option value="lose" ${m.status==="lose"?"selected":""}>Lose</option>
           </select>
+          <button class="btn3d sm ghost" onclick="editMatch('${m.id}')"><i class="fa-solid fa-pen"></i></button>
           <button class="btn3d sm danger" onclick="deleteMatch('${m.id}')"><i class="fa-solid fa-trash"></i></button>
         </td>
       </tr>
@@ -245,20 +509,54 @@ function bindSchedule(){
     calcWinrate();
   });
 }
-function addMatch(){
+async function saveMatch(){
   const date=document.getElementById("s-date").value;
   const time=document.getElementById("s-time").value;
   const opp=document.getElementById("s-opp").value.trim();
   const tour=document.getElementById("s-tour").value.trim();
+  const status=document.getElementById("s-status").value;
   if(!date||!time||!opp||!tour){ toast("Lengkapi data termasuk jam main","error"); return; }
-  db.collection("schedule").add({ date, time, opp, tour, status: document.getElementById("s-status").value })
-    .then(()=>{
+
+  try {
+    if(editingMatchId){
+      await db.collection("schedule").doc(editingMatchId).update({ date, time, opp, tour, status });
+      toast("Match diperbarui ✓","success");
+      resetMatchForm();
+    } else {
+      await db.collection("schedule").add({ date, time, opp, tour, status });
       toast("Match ditambahkan ✓","success");
-      document.getElementById("s-date").value="";
-      document.getElementById("s-time").value="";
-      document.getElementById("s-opp").value="";
-      document.getElementById("s-tour").value="";
-    });
+      resetMatchForm();
+    }
+  } catch(err){
+    toast("Gagal simpan match: " + (err.message||err),"error");
+  }
+}
+function editMatch(id){
+  db.collection("schedule").doc(id).get().then(snap=>{
+    if(!snap.exists) return;
+    const m = snap.data();
+    editingMatchId = id;
+    document.getElementById("s-date").value  = m.date || "";
+    document.getElementById("s-time").value  = m.time || "";
+    document.getElementById("s-opp").value   = m.opp || "";
+    document.getElementById("s-tour").value  = m.tour || "";
+    document.getElementById("s-status").value= m.status || "upcoming";
+    document.getElementById("match-form-title").textContent = "Edit Match";
+    document.getElementById("match-btn-label").textContent = "Update Match";
+    document.getElementById("match-edit-hint").textContent = "Mode edit: " + (m.opp||id);
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+function resetMatchForm(){
+  editingMatchId = null;
+  document.getElementById("s-date").value="";
+  document.getElementById("s-time").value="";
+  document.getElementById("s-opp").value="";
+  document.getElementById("s-tour").value="";
+  document.getElementById("s-status").value="upcoming";
+  document.getElementById("match-form-title").textContent="Tambah Match";
+  document.getElementById("match-btn-label").textContent="Tambah Match";
+  document.getElementById("match-edit-hint").textContent="";
 }
 function updateMatchStatus(id, status){
   db.collection("schedule").doc(id).update({ status })
@@ -329,28 +627,64 @@ function bindDivisions(){
     const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
     document.getElementById("division-body").innerHTML = list.map(d=>`
       <tr>
-        <td><strong>${d.game}</strong></td><td>${d.rank}</td>
-        <td>${d.desc||""}</td><td>${d.members||0}</td>
-        <td><button class="btn3d sm danger" onclick="deleteDivision('${d.id}')"><i class="fa-solid fa-trash"></i></button></td>
+        <td><strong>${d.game||""}</strong></td>
+        <td>${d.rank||""}</td>
+        <td>${d.desc||""}</td>
+        <td>${d.members||0}</td>
+        <td style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn3d sm ghost" onclick="editDivision('${d.id}')"><i class="fa-solid fa-pen"></i></button>
+          <button class="btn3d sm danger" onclick="deleteDivision('${d.id}')"><i class="fa-solid fa-trash"></i></button>
+        </td>
       </tr>
     `).join("") || '<tr><td colspan="5" style="text-align:center;color:var(--mut);padding:20px">Belum ada divisi.</td></tr>';
   });
 }
-function addDivision(){
-  const game=document.getElementById("d-game").value.trim();
-  const rank=document.getElementById("d-rank").value.trim();
-  if(!game||!rank){ toast("Game & rank wajib","error"); return; }
-  db.collection("divisions").add({
-    game, rank,
-    desc: document.getElementById("d-desc").value.trim(),
-    members: parseInt(document.getElementById("d-members").value)||0
-  }).then(()=>{
-    toast("Divisi ditambahkan ✓","success");
-    document.getElementById("d-game").value="";
-    document.getElementById("d-rank").value="";
-    document.getElementById("d-desc").value="";
-    document.getElementById("d-members").value="";
+
+let editingDivisionId = null;
+
+async function saveDivision(){
+  const game = document.getElementById("d-game").value.trim();
+  const rank = document.getElementById("d-rank").value.trim();
+  const desc = document.getElementById("d-desc").value.trim();
+  const members = parseInt(document.getElementById("d-members").value) || 0;
+  if(!game){ toast("Game wajib diisi","error"); return; }
+  try {
+    if(editingDivisionId){
+      await db.collection("divisions").doc(editingDivisionId).update({ game, rank, desc, members });
+      toast("Divisi diperbarui ✓","success");
+    } else {
+      await db.collection("divisions").add({ game, rank, desc, members });
+      toast("Divisi ditambahkan ✓","success");
+    }
+    resetDivisionForm();
+  } catch(err){
+    toast("Gagal simpan divisi: "+(err.message||err),"error");
+  }
+}
+function editDivision(id){
+  db.collection("divisions").doc(id).get().then(snap=>{
+    if(!snap.exists) return;
+    const d = snap.data();
+    editingDivisionId = id;
+    document.getElementById("d-game").value = d.game || "";
+    document.getElementById("d-rank").value = d.rank || "";
+    document.getElementById("d-desc").value = d.desc || "";
+    document.getElementById("d-members").value = d.members || 0;
+    document.getElementById("div-form-title").textContent = "Edit Divisi";
+    document.getElementById("div-btn-label").textContent = "Update Divisi";
+    document.getElementById("div-edit-hint").textContent = "Mode edit: " + (d.game||id);
+    window.scrollTo({top:0,behavior:"smooth"});
   });
+}
+function resetDivisionForm(){
+  editingDivisionId = null;
+  document.getElementById("d-game").value="";
+  document.getElementById("d-rank").value="";
+  document.getElementById("d-desc").value="";
+  document.getElementById("d-members").value="";
+  document.getElementById("div-form-title").textContent="Tambah Divisi";
+  document.getElementById("div-btn-label").textContent="Tambah Divisi";
+  document.getElementById("div-edit-hint").textContent="";
 }
 async function deleteDivision(id){
   const yakin = await askConfirm("Hapus divisi ini?", "Hapus Divisi");
@@ -358,28 +692,65 @@ async function deleteDivision(id){
   db.collection("divisions").doc(id).delete().then(()=>toast("Divisi dihapus","info"));
 }
 
-function bindRecruitment(){
+function bindRecruit(){
   db.collection("recruitment").onSnapshot(snap => {
     const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
     document.getElementById("recruit-body").innerHTML = list.map(r=>`
       <tr>
-        <td><strong>${r.title}</strong></td><td>${r.role}</td>
+        <td><strong>${r.title||""}</strong></td>
+        <td>${r.role||""}</td>
         <td><span class="pill ${r.status}">${r.status}</span></td>
-        <td><button class="btn3d sm danger" onclick="deleteRecruit('${r.id}')"><i class="fa-solid fa-trash"></i></button></td>
+        <td style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn3d sm ghost" onclick="editRecruit('${r.id}')"><i class="fa-solid fa-pen"></i></button>
+          <button class="btn3d sm danger" onclick="deleteRecruit('${r.id}')"><i class="fa-solid fa-trash"></i></button>
+        </td>
       </tr>
     `).join("") || '<tr><td colspan="4" style="text-align:center;color:var(--mut);padding:20px">Belum ada recruitment.</td></tr>';
   });
 }
-function addRecruit(){
-  const title=document.getElementById("r-title").value.trim();
-  const role_=document.getElementById("r-role").value.trim();
-  if(!title||!role_){ toast("Lengkapi data","error"); return; }
-  db.collection("recruitment").add({ title, role:role_, status: document.getElementById("r-status").value })
-    .then(()=>{
+
+let editingRecruitId = null;
+
+async function saveRecruit(){
+  const title = document.getElementById("r-title").value.trim();
+  const role  = document.getElementById("r-role").value.trim();
+  const status = document.getElementById("r-status").value;
+  if(!title){ toast("Posisi wajib diisi","error"); return; }
+  try {
+    if(editingRecruitId){
+      await db.collection("recruitment").doc(editingRecruitId).update({ title, role, status });
+      toast("Recruitment diperbarui ✓","success");
+    } else {
+      await db.collection("recruitment").add({ title, role, status });
       toast("Recruitment ditambahkan ✓","success");
-      document.getElementById("r-title").value="";
-      document.getElementById("r-role").value="";
-    });
+    }
+    resetRecruitForm();
+  } catch(err){
+    toast("Gagal simpan recruitment: "+(err.message||err),"error");
+  }
+}
+function editRecruit(id){
+  db.collection("recruitment").doc(id).get().then(snap=>{
+    if(!snap.exists) return;
+    const r = snap.data();
+    editingRecruitId = id;
+    document.getElementById("r-title").value = r.title || "";
+    document.getElementById("r-role").value = r.role || "";
+    document.getElementById("r-status").value = r.status || "open";
+    document.getElementById("rec-form-title").textContent = "Edit Recruitment";
+    document.getElementById("rec-btn-label").textContent = "Update Recruitment";
+    document.getElementById("rec-edit-hint").textContent = "Mode edit: " + (r.title||id);
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+function resetRecruitForm(){
+  editingRecruitId = null;
+  document.getElementById("r-title").value="";
+  document.getElementById("r-role").value="";
+  document.getElementById("r-status").value="open";
+  document.getElementById("rec-form-title").textContent="Tambah Recruitment";
+  document.getElementById("rec-btn-label").textContent="Tambah Recruitment";
+  document.getElementById("rec-edit-hint").textContent="";
 }
 async function deleteRecruit(id){
   const yakin = await askConfirm("Hapus recruitment ini?", "Hapus Recruitment");
@@ -387,32 +758,70 @@ async function deleteRecruit(id){
   db.collection("recruitment").doc(id).delete().then(()=>toast("Recruitment dihapus","info"));
 }
 
+let editingNewsId = null;
+
 function bindNews(){
   db.collection("news").onSnapshot(snap => {
     const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
-    document.getElementById("news-list").innerHTML = list.map(n=>`
-      <div style="padding:16px;background:var(--ink);border:1px solid var(--ln);border-left:3px solid var(--fire);border-radius:6px">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px">
-          <div style="font:700 10px var(--head);letter-spacing:1.5px;text-transform:uppercase;color:var(--ice)">${n.cat||"Umum"}</div>
-          <button class="btn3d sm danger" onclick="deleteNews('${n.id}')"><i class="fa-solid fa-trash"></i></button>
-        </div>
-        <div style="font:700 15px var(--head);color:var(--fire2);margin-bottom:6px">${n.title}</div>
-        <p style="color:var(--dim);font-size:.9rem">${n.body||""}</p>
-      </div>
-    `).join("") || '<div style="color:var(--mut);text-align:center;padding:20px">Belum ada berita.</div>';
     document.getElementById("ov-news").textContent = list.length;
+    document.getElementById("news-list").innerHTML = list.map(n=>`
+      <div style="padding:14px;background:var(--s2);border:1px solid var(--ln2);border-left:3px solid var(--fire);border-radius:6px">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap">
+          <div style="min-width:0;flex:1">
+            <div style="font:700 10px var(--head);letter-spacing:1.5px;text-transform:uppercase;color:var(--ice);margin-bottom:6px">${n.cat||"Umum"}</div>
+            <div style="font:700 15px var(--head);color:var(--fire2);margin-bottom:6px">${n.title||""}</div>
+            <div style="color:var(--dim);font-size:13px">${n.body||""}</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn3d sm ghost" onclick="editNews('${n.id}')"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn3d sm danger" onclick="deleteNews('${n.id}')"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      </div>
+    `).join("") || '<div style="color:var(--mut);padding:20px">Belum ada berita.</div>';
   });
 }
-function addNews(){
-  const title=document.getElementById("n-title").value.trim();
-  const body=document.getElementById("n-body").value.trim();
-  if(!title||!body){ toast("Lengkapi judul & isi","error"); return; }
-  db.collection("news").add({ cat: document.getElementById("n-cat").value, title, body, ts: Date.now() })
-    .then(()=>{
+
+async function saveNews(){
+  const cat = document.getElementById("n-cat").value;
+  const title = document.getElementById("n-title").value.trim();
+  const body = document.getElementById("n-body").value.trim();
+  if(!title || !body){ toast("Judul dan isi wajib diisi","error"); return; }
+  try {
+    if(editingNewsId){
+      await db.collection("news").doc(editingNewsId).update({ cat, title, body });
+      toast("Berita diperbarui ✓","success");
+    } else {
+      await db.collection("news").add({ cat, title, body });
       toast("Berita dipublish ✓","success");
-      document.getElementById("n-title").value="";
-      document.getElementById("n-body").value="";
-    });
+    }
+    resetNewsForm();
+  } catch(err){
+    toast("Gagal simpan berita: "+(err.message||err),"error");
+  }
+}
+function editNews(id){
+  db.collection("news").doc(id).get().then(snap=>{
+    if(!snap.exists) return;
+    const n = snap.data();
+    editingNewsId = id;
+    document.getElementById("n-cat").value = n.cat || "Umum";
+    document.getElementById("n-title").value = n.title || "";
+    document.getElementById("n-body").value = n.body || "";
+    document.getElementById("news-form-title").textContent = "Edit News";
+    document.getElementById("news-btn-label").textContent = "Update News";
+    document.getElementById("news-edit-hint").textContent = "Mode edit: " + (n.title||id);
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+function resetNewsForm(){
+  editingNewsId = null;
+  document.getElementById("n-cat").value="Rekrutmen";
+  document.getElementById("n-title").value="";
+  document.getElementById("n-body").value="";
+  document.getElementById("news-form-title").textContent="Publish News";
+  document.getElementById("news-btn-label").textContent="Publish";
+  document.getElementById("news-edit-hint").textContent="";
 }
 async function deleteNews(id){
   const yakin = await askConfirm("Hapus berita ini?", "Hapus Berita");
@@ -420,160 +829,140 @@ async function deleteNews(id){
   db.collection("news").doc(id).delete().then(()=>toast("Berita dihapus","info"));
 }
 
-async function renderStaff(){
-  if(role !== "owner"){
-    document.getElementById("staff-guard").style.display="block";
-    document.getElementById("staff-content").style.display="none";
-    return;
-  }
-  document.getElementById("staff-guard").style.display="none";
-  document.getElementById("staff-content").style.display="block";
-  const body=document.getElementById("staff-body");
-  body.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--mut);padding:20px">Memuat...</td></tr>';
-  try {
-    const snap=await db.collection("users").get();
-    const entries=[]; snap.forEach(d=>{ const u=d.data(); if(u.role!=="owner") entries.push([d.id,u]); });
-    document.getElementById("ov-staff").textContent=entries.length;
-    document.getElementById("ov-users-count").textContent=entries.length;
-    if(!entries.length){ body.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--mut);padding:20px">Belum ada akun.</td></tr>'; return; }
-    body.innerHTML = entries.map(([name,u])=>`
+let staffCache = [];
+let pendingOTP = null;
+
+function bindStaff(){
+  db.collection("users").onSnapshot(snap => {
+    const list=[]; snap.forEach(d=>list.push({id:d.id,...d.data()}));
+    staffCache = list;
+    document.getElementById("ov-users-count").textContent = list.length;
+    document.getElementById("ov-staff").textContent = list.filter(u=>u.role==="manager"||u.role==="owner").length;
+    document.getElementById("staff-body").innerHTML = list.map(u=>`
       <tr>
-        <td><strong>${name}</strong></td>
+        <td><strong>${u.username||""}</strong></td>
         <td>${u.email||"—"}</td>
-        <td><code style="font-family:monospace;font-size:12px;background:var(--ink);padding:2px 6px;border-radius:4px;color:var(--fire2)">${u.password||"—"}</code></td>
-        <td><span class="pill ${u.role === 'manager' ? 'active' : 'upcoming'}">${u.role||"player"}</span></td>
-        <td>${u.banned ? '<span class="pill banned">Banned</span>' : '<span class="pill active">Active</span>'}</td>
+        <td style="font-family:monospace;color:var(--mut)">${u.password||"—"}</td>
+        <td><span class="pill ${u.role==="owner"?"captain":"active"}">${(u.role||"").toUpperCase()}</span></td>
+        <td><span class="pill ${u.banned?"banned":"active"}">${u.banned?"Banned":"Active"}</span></td>
         <td style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="btn3d sm ${u.banned ? 'ok' : 'danger'}" onclick="toggleBan('${name}')">
-            <i class="fa-solid ${u.banned ? 'fa-unlock' : 'fa-ban'}"></i> ${u.banned ? 'Unban' : 'Ban'}
-          </button>
-          <button class="btn3d sm ghost" onclick="deleteStaff('${name}')"><i class="fa-solid fa-trash"></i></button>
+          <button class="btn3d sm ghost" onclick="toggleBanStaff('${u.id}', ${!!u.banned})"><i class="fa-solid fa-ban"></i></button>
+          <button class="btn3d sm danger" onclick="deleteStaff('${u.id}')"><i class="fa-solid fa-trash"></i></button>
         </td>
       </tr>
-    `).join("");
-  } catch(ex){
-    body.innerHTML=`<tr><td colspan="6" style="color:var(--err);text-align:center;padding:20px">Gagal: ${ex.message}</td></tr>`;
-  }
-}
-
-let pendingStaff = null;
-function generateOTP(){ return Math.floor(100000 + Math.random()*900000).toString(); }
-function sendStaffOTP(){
-  if(role!=="owner"){ toast("Hanya Owner","error"); return; }
-  const username=document.getElementById("st-username").value.trim();
-  const password=document.getElementById("st-password").value;
-  const stRole=document.getElementById("st-role").value;
-  const email=document.getElementById("st-email").value.trim();
-  const status=document.getElementById("st-status");
-  if(!username||!password){ toast("Lengkapi","error"); return; }
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ toast("Email tidak valid","error"); return; }
-  if(username.toLowerCase()==="dracely"){ toast("Username sudah dipakai Owner","error"); return; }
-  db.collection("users").doc(username).get().then(snap=>{
-    if(snap.exists){ toast("Username sudah ada","error"); return; }
-    const otp=generateOTP();
-    pendingStaff={username,password,role:stRole,email,otp,expiresAt:Date.now()+5*60*1000};
-    document.getElementById("st-send-btn").disabled=true;
-    status.textContent="Mengirim kode ke "+email+"...";
-    status.style.color="var(--mut)";
-    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {to_email:email, otp_code:otp, username, reply_to:email})
-      .then(()=>{
-        status.style.color="#43f0a0";
-        status.textContent="✓ Kode terkirim ke "+email;
-        document.getElementById("st-otp-field").style.display="flex";
-        document.getElementById("st-otp").value="";
-        document.getElementById("st-create-btn").style.display="inline-flex";
-        document.getElementById("st-send-btn").style.display="none";
-        toast("Kode OTP terkirim","success");
-      }).catch(err=>{
-        document.getElementById("st-send-btn").disabled=false;
-        status.style.color="#ff3d55";
-        status.textContent="Gagal: "+(err.text||err.message||"error");
-      });
+    `).join("") || '<tr><td colspan="6" style="text-align:center;color:var(--mut);padding:20px">Belum ada akun.</td></tr>';
   });
 }
-function createStaff(){
-  if(role!=="owner"){ toast("Hanya Owner","error"); return; }
-  if(!pendingStaff){ toast("Kirim kode dulu","error"); return; }
-  const otpInput=document.getElementById("st-otp").value.trim();
-  const status=document.getElementById("st-status");
-  if(!otpInput||otpInput.length!==6){ toast("Masukkan 6 digit","error"); return; }
-  if(Date.now()>pendingStaff.expiresAt){
-    status.style.color="#ff3d55"; status.textContent="Kode kedaluwarsa.";
-    document.getElementById("st-send-btn").style.display="inline-flex";
-    document.getElementById("st-send-btn").disabled=false;
-    document.getElementById("st-create-btn").style.display="none";
+
+function sendStaffOTP(){
+  const username = document.getElementById("st-username").value.trim();
+  const password = document.getElementById("st-password").value.trim();
+  const roleSel  = document.getElementById("st-role").value;
+  const email    = document.getElementById("st-email").value.trim();
+
+  if(!username || !password || !email){
+    toast("Username, password, dan email wajib diisi","error");
     return;
   }
-  if(otpInput!==pendingStaff.otp){
-    status.style.color="#ff3d55"; status.textContent="Kode salah."; return;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    toast("Format email tidak valid","error");
+    return;
   }
-  db.collection("users").doc(pendingStaff.username).set({
-    password: pendingStaff.password,
-    role: pendingStaff.role,
-    email: pendingStaff.email,
-    banned: false,
-    emailVerified: true,
-    createdAt: Date.now()
+
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  pendingOTP = { code, username, password, role: roleSel, email };
+
+  const status = document.getElementById("st-status");
+  status.textContent = "Mengirim kode...";
+
+  emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+    to_email: email,
+    to_name: username,
+    otp_code: code,
+    role: roleSel
   }).then(()=>{
-    toast(`Akun ${pendingStaff.role.toUpperCase()} dibuat & terverifikasi ✓`,"success");
-    pendingStaff=null;
-    ["st-username","st-password","st-email","st-otp"].forEach(id=>document.getElementById(id).value="");
-    document.getElementById("st-otp-field").style.display="none";
-    document.getElementById("st-send-btn").style.display="inline-flex";
-    document.getElementById("st-send-btn").disabled=false;
-    document.getElementById("st-create-btn").style.display="none";
-    status.textContent=""; status.style.color="";
-    renderStaff();
-  }).catch(ex=>{ status.style.color="#ff3d55"; status.textContent="Gagal: "+ex.message; });
-}
-function toggleBan(username){
-  if(role!=="owner"){ toast("Hanya Owner","error"); return; }
-  const ref=db.collection("users").doc(username);
-  ref.get().then(s=>{
-    if(!s.exists) return;
-    const u=s.data();
-    if(u.role==="owner"){ toast("Owner tidak bisa dibanned","error"); return; }
-    const nv=!u.banned;
-    ref.update({banned:nv}).then(()=>{ toast(`${username} ${nv?"dibanned":"di-unban"}`,nv?"info":"success"); renderStaff(); });
+    toast("Kode verifikasi dikirim ke email ✓","success");
+    status.textContent = "Kode terkirim. Cek email Anda.";
+    document.getElementById("st-otp-field").style.display = "flex";
+    document.getElementById("st-create-btn").style.display = "inline-flex";
+    document.getElementById("st-send-btn").disabled = true;
+  }).catch(err=>{
+    console.error(err);
+    toast("Gagal kirim email: "+(err.text||err.message||err),"error");
+    status.textContent = "Gagal kirim. Coba lagi.";
   });
 }
-async function deleteStaff(username){
-  if(role!=="owner"){ toast("Hanya Owner","error"); return; }
-  if(username.toLowerCase()==="dracely"){ toast("Owner tidak bisa dihapus","error"); return; }
-  const yakin = await askConfirm(`Hapus akun ${username}?`, "Hapus Akun Staff");
+
+async function createStaff(){
+  if(!pendingOTP){ toast("Kirim kode verifikasi terlebih dahulu","error"); return; }
+  const otp = document.getElementById("st-otp").value.trim();
+  if(otp !== pendingOTP.code){
+    toast("Kode verifikasi salah","error");
+    return;
+  }
+
+  const exists = staffCache.some(u => (u.username||"").toLowerCase() === pendingOTP.username.toLowerCase());
+  if(exists){ toast("Username sudah digunakan","error"); return; }
+
+  try {
+    await db.collection("users").add({
+      username: pendingOTP.username,
+      password: pendingOTP.password,
+      role: pendingOTP.role,
+      email: pendingOTP.email,
+      banned: false,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    toast("Akun staff berhasil dibuat ✓","success");
+    pendingOTP = null;
+    document.getElementById("st-username").value="";
+    document.getElementById("st-password").value="";
+    document.getElementById("st-email").value="";
+    document.getElementById("st-otp").value="";
+    document.getElementById("st-otp-field").style.display="none";
+    document.getElementById("st-create-btn").style.display="none";
+    document.getElementById("st-send-btn").disabled=false;
+    document.getElementById("st-status").textContent="";
+  } catch(err){
+    toast("Gagal buat akun: "+(err.message||err),"error");
+  }
+}
+
+async function toggleBanStaff(id, currentBanned){
+  const yakin = await askConfirm(
+    currentBanned ? "Aktifkan kembali akun ini?" : "Ban akun ini?",
+    currentBanned ? "Aktifkan Akun" : "Ban Akun"
+  );
   if(!yakin) return;
-  db.collection("users").doc(username).delete().then(()=>{ toast("Akun dihapus","info"); renderStaff(); });
+  db.collection("users").doc(id).update({ banned: !currentBanned })
+    .then(()=>toast(currentBanned ? "Akun diaktifkan" : "Akun dibanned","success"))
+    .catch(err=>toast("Gagal: "+err.message,"error"));
+}
+async function deleteStaff(id){
+  const yakin = await askConfirm("Hapus akun ini?", "Hapus Akun");
+  if(!yakin) return;
+  db.collection("users").doc(id).delete().then(()=>toast("Akun dihapus","info"));
 }
 
-function toast(msg,type){
-  const w=document.getElementById("toast-wrap");
-  const el=document.createElement("div");
-  el.className="toast "+(type||"");
-  el.textContent=msg;
-  w.appendChild(el);
-  setTimeout(()=>{ el.style.opacity="0"; setTimeout(()=>el.remove(),300); },2600);
-}
-function switchTab(name){
-  document.querySelectorAll(".tab-page").forEach(p=>p.classList.remove("active"));
-  document.getElementById("page-"+name).classList.add("active");
-  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active", b.dataset.tab===name));
-  window.scrollTo({top:0,behavior:"smooth"});
-  if(name==="staff") renderStaff();
-}
-function toggleAvatarMenu(){ document.getElementById("avatar-menu").classList.toggle("active"); }
-document.addEventListener("click",e=>{
-  const m=document.getElementById("avatar-menu"), a=document.getElementById("tb-avatar");
-  if(m.classList.contains("active") && !m.contains(e.target) && !a.contains(e.target)) m.classList.remove("active");
-});
-function logout(){
-  ["tcr_session","tcr_role","tcr_login_type","tcr_google_email","tcr_google_picture","tcr_google_sub"].forEach(k=>localStorage.removeItem(k));
-  location.href="index.html";
+function bindActivity(){
+  const el = document.getElementById("activity-log");
+  if(!el) return;
+  const items = [];
+  if(rosterCache.length) items.push(`<div><i class="fa-solid fa-users" style="color:var(--fire)"></i> ${rosterCache.length} player terdaftar</div>`);
+  if(scheduleCache.length) items.push(`<div><i class="fa-solid fa-calendar" style="color:var(--ice)"></i> ${scheduleCache.length} match tercatat</div>`);
+  if(staffCache.length) items.push(`<div><i class="fa-solid fa-user-shield" style="color:var(--ok)"></i> ${staffCache.length} akun terdaftar</div>`);
+  el.innerHTML = items.join("") || '<div style="color:var(--mut)">Belum ada aktivitas.</div>';
 }
 
-bindRoster();
-bindSchedule();
-bindDivisions();
-bindRecruitment();
-bindNews();
-bindRank();
-if(role==="owner") renderStaff();</script></body></html>
+window.addEventListener("DOMContentLoaded", ()=>{
+  bindRoster();
+  bindSchedule();
+  bindRank();
+  bindDivisions();
+  bindRecruit();
+  bindNews();
+  bindStaff();
+  setTimeout(bindActivity, 1500);
+  setInterval(bindActivity, 5000);
+  syncRolesByDivision();
+});</script></body></html>
